@@ -1,0 +1,13 @@
+# Variáveis de ambiente e credenciais (AGENTE.md)
+.env
+credentials.json
+token.json
+
+# Arquivos intermediários — sempre regeneráveis
+.tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

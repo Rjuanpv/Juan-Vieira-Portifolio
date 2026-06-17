@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Vieira — Desenvolvedor Web</title>
+  <meta name="description" content="Desenvolvedor web em Curitiba. Foco em Landing pages e automações." />
+  <meta name="author" content="Juan Vieira" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Juan Vieira — Desenvolvedor Web" />
+  <meta property="og:description" content="Desenvolvedor web em Curitiba. Foco em Landing pages e automações." />
+
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM — Dark Terminal
+       Tokens (cores, tipografia, espaçamentos, raios)
+       ========================================================= */
+    :root {
+      /* Cores — neutros */
+      --bg:            #0A0A0A;  /* fundo */
+      --surface:       #161616;  /* superfície de cards */
+      --surface-hover: #1F1F1F;  /* superfície elevada / hover */
+      --border:        #2A2A2A;  /* bordas e divisores */
+
+      /* Cores — texto */
+      --text:          #FFFFFF;  /* primário (títulos, CTA) */
+      --text-body:     #E5E5E5;  /* corpo */
+      --text-muted:    #8A8A8A;  /* secundário / labels */
+      --text-disabled: #5C5C5C;  /* desabilitado */
+
+      /* Cores — ações e estados */
+      --accent:        #7B61FF;  /* roxo (destaque interativo) */
+      --accent-2:      #5B8DEF;  /* azul */
+      --success:       #3FB950;
+      --error:         #F85149;
+
+      /* Tipografia */
+      --font-display: "Space Grotesk", "Clash Display", "General Sans",
+                       ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono:    "JetBrains Mono", "Space Mono", "IBM Plex Mono",
+                       ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas,
+                       "Liberation Mono", Menlo, monospace;
+
+      /* Espaçamentos — grid de 8px */
+      --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+      --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px;
+
+      /* Raios */
+      --r-pill: 999px;  /* botões e chips */
+      --r-card: 16px;   /* cards */
+      --r-input: 12px;  /* inputs */
+
+      /* Sombra / glow */
+      --shadow-float: 0 4px 24px rgba(0,0,0,0.4);
+      --glow-accent:  0 0 0 1px var(--accent);
+
+      /* Layout */
+      --maxw: 1080px;
+      --gutter: 24px; /* margem lateral mobile */
+    }
+
+    /* ===================== Reset enxuto ===================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden; /* evita scroll horizontal acidental */
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Foco visível por teclado em todos os interativos */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(123,97,255,0.55);
+      border-radius: var(--r-input);
+    }
+
+    /* Skip link (acessibilidade por teclado) */
+    .skip-link {
+      position: absolute;
+      left: var(--sp-4);
+      top: -120px;
+      z-index: 100;
+      background: var(--text);
+      color: #000;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: var(--sp-4); }
+
+    /* ===================== Layout base ===================== */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    main > section {
+      padding-block: var(--sp-12);
+      border-top: 1px solid var(--border);
+    }
+    main > section:first-of-type { border-top: 0; }
+
+    /* Rótulo de seção no padrão ... /about ... */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin: 0 0 var(--sp-4);
+    }
+    .section-label::before { content: "// "; color: var(--accent); }
+
+    /* ===================== Tipografia ===================== */
+    h1, h2, h3 { font-family: var(--font-display); color: var(--text); margin: 0; }
+    h1 { font-size: clamp(32px, 8vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(26px, 5vw, 32px); font-weight: 700; line-height: 1.15; }
+    h3 { font-size: clamp(18px, 4vw, 20px); font-weight: 600; line-height: 1.25; }
+    p  { margin: 0 0 var(--sp-4); }
+    .lead { color: var(--text-body); font-size: clamp(15px, 2.4vw, 16px); }
+
+    /* Tag / caption mono */
+    .caption {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===================== Botões ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      min-height: 44px;            /* área de toque mínima */
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color .2s ease, color .2s ease,
+                  border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    /* Primário — pílula sólida branca */
+    .btn--primary { background: var(--text); color: #000; border-color: var(--text); }
+    .btn--primary:hover { box-shadow: var(--glow-accent); }
+
+    /* Ghost — texto branco com borda sutil */
+    .btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn--ghost:hover { background: var(--surface-hover); border-color: var(--accent); }
+
+    /* Ícone circular (seta) */
+    .btn--icon {
+      min-height: 44px; min-width: 44px;
+      width: 44px; padding: 0;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+    .btn--icon:hover { border-color: var(--accent); background: var(--surface-hover); }
+
+    .arrow { transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    /* ===================== Header / Nav ===================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10,10,10,0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      min-height: 64px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--accent); }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-menu a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-muted);
+      border-radius: var(--r-pill);
+      transition: color .2s ease, background-color .2s ease;
+    }
+    .nav-menu a:hover { color: var(--text); background: var(--surface-hover); }
+    .nav-menu .menu-cta { display: none; } /* CTA do menu só aparece quando colapsado */
+    .nav-actions { display: flex; align-items: center; gap: var(--sp-2); }
+
+    /* Botão hambúrguer (mobile) */
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .nav-toggle:hover { border-color: var(--accent); }
+    .nav-toggle svg { pointer-events: none; }
+
+    /* ===================== Hero ===================== */
+    .hero { padding-block: var(--sp-16) var(--sp-12); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--sp-12);
+      align-items: center;
+    }
+    .hero h1 { margin-bottom: var(--sp-4); }
+    .hero .lead { max-width: 60ch; margin-bottom: var(--sp-6); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+    /* Card de código lateral */
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      font-family: var(--font-mono);
+    }
+    .code-card__bar {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-3) var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: var(--r-pill); display: inline-block; }
+    .dot--r { background: var(--error); }
+    .dot--y { background: #d2a106; }
+    .dot--g { background: var(--success); }
+    .code-card__bar .file { margin-left: var(--sp-2); }
+    .code-card__body { padding: var(--sp-6); font-size: 14px; line-height: 1.7; }
+    .code-card__body .k { color: var(--accent); }
+    .code-card__body .s { color: var(--accent-2); }
+    .code-card__body .c { color: var(--text-muted); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      margin-top: var(--sp-4);
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      color: var(--text-body);
+    }
+    .status-pill .live {
+      width: 8px; height: 8px; border-radius: var(--r-pill);
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(63,185,80,0.25);
+    }
+
+    /* ===================== Sobre ===================== */
+    .about-text { max-width: 70ch; }
+    .about-text p { color: var(--text-body); }
+
+    /* ===================== Skills ===================== */
+    .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-body);
+      letter-spacing: 0.02em;
+      transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); background: var(--surface-hover); }
+    .skill-group { margin-top: var(--sp-8); }
+    .skill-group h3 { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); font-weight: 400; letter-spacing: 0.02em; margin-bottom: var(--sp-3); }
+    .skill-group h3::before { content: "/ "; color: var(--accent); }
+
+    /* ===================== Experiência ===================== */
+    .xp { margin-top: var(--sp-6); }
+    .xp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--sp-6);
+    }
+    .xp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-4);
+    }
+    .xp-period {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .xp-item p { color: var(--text-body); }
+    .xp-item p:last-child { margin-bottom: 0; }
+
+    /* ===================== Projetos ===================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-6);
+      margin-top: var(--sp-6);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); background: var(--surface-hover); }
+    /* Thumbnail gerado via CSS — a cor vem do gradiente roxo/azul do design system */
+    .thumb {
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(120% 120% at 20% 10%, rgba(123,97,255,0.55), transparent 55%),
+        radial-gradient(120% 120% at 90% 90%, rgba(91,141,239,0.55), transparent 55%),
+        #0d0d0d;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .thumb .glyph {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+    }
+    .thumb--soon {
+      background:
+        repeating-linear-gradient(45deg, #121212 0 12px, #161616 12px 24px);
+    }
+    /* Capa com imagem real do projeto (clicável) */
+    .thumb--media { padding: 0; overflow: hidden; }
+    .thumb--media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .card:hover .thumb--media img { transform: scale(1.05); }
+    .card-body { padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-3); flex: 1; }
+    .card-body p { color: var(--text-body); font-size: 15px; margin: 0; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .card-foot { margin-top: auto; padding-top: var(--sp-2); }
+    .link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text);
+      transition: color .2s ease;
+    }
+    .link-inline:hover { color: var(--accent); }
+    .card-links { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+    .projects-cta { margin-top: var(--sp-8); }
+
+    /* ===================== Commits ===================== */
+    .commits-box {
+      margin-top: var(--sp-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--sp-6);
+    }
+
+    /* ===================== Formação ===================== */
+    .edu-list { display: grid; gap: var(--sp-4); margin-top: var(--sp-6); }
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: var(--sp-6);
+    }
+    .edu-item h3 { margin-bottom: var(--sp-1); }
+    .edu-item .caption { display: block; margin-bottom: var(--sp-2); }
+    .edu-item p { margin: 0; color: var(--text-body); }
+
+    /* ===================== Contato ===================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-12);
+      margin-top: var(--sp-6);
+      align-items: start;
+    }
+    .contact-text p { color: var(--text-body); max-width: 48ch; }
+    .socials { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-body);
+      max-width: 100%;
+      word-break: break-word;
+      transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+    }
+    .social-pill:hover { border-color: var(--accent); color: var(--text); background: var(--surface-hover); }
+    /* WhatsApp em destaque (ação principal de orçamento) */
+    .social-pill--wpp { border-color: var(--accent); color: var(--text); }
+    .social-pill--wpp:hover { background: var(--surface-hover); box-shadow: var(--glow-accent); }
+
+    .form { display: grid; gap: var(--sp-4); }
+    .field { display: grid; gap: var(--sp-2); }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-input);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      padding: 14px 16px;
+      transition: border-color .2s ease;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--text-muted); }
+    .field input:focus,
+    .field textarea:focus { border-color: var(--accent); outline: none; }
+    .form-status { font-family: var(--font-mono); font-size: 13px; min-height: 18px; }
+    .form-status.ok { color: var(--success); }
+    .form-status.err { color: var(--error); }
+
+    /* ===================== Footer ===================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: var(--sp-8);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+    }
+    .site-footer p { margin: 0; color: var(--text-muted); font-size: 14px; }
+    .footer-meta { font-family: var(--font-mono); font-size: 13px; color: var(--text-disabled); letter-spacing: 0.02em; }
+
+    /* ===================== Reveal animation (sutil) ===================== */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* =========================================================
+       RESPONSIVO
+       ========================================================= */
+    /* Tablet (≤ 1024px) */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { gap: var(--sp-8); }
+    }
+
+    /* Navegação colapsada + hero empilhado (≤ 900px) */
+    @media (max-width: 900px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-actions .btn--cta { display: none; } /* CTA vai para o menu */
+
+      .nav-menu {
+        position: absolute;
+        left: var(--gutter);
+        right: var(--gutter);
+        top: 72px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--sp-1);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        box-shadow: var(--shadow-float);
+        padding: var(--sp-3);
+        display: none;
+      }
+      .nav-menu.open { display: flex; }
+      .nav-menu a { min-height: 48px; padding: 0 16px; color: var(--text-body); }
+      .nav-menu .menu-cta { display: block; }
+      .nav-menu .menu-cta .btn { margin-top: var(--sp-2); width: 100%; }
+
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile (≤ 767px) */
+    @media (max-width: 767px) {
+      :root { --gutter: 20px; }
+      main > section { padding-block: var(--sp-12); }
+
+      .hero { padding-block: var(--sp-12) var(--sp-8); }
+      .hero-ctas .btn { flex: 1 1 auto; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+      .commits-box { flex-direction: column; align-items: flex-start; }
+      .commits-box .btn { width: 100%; }
+      .xp-head { flex-direction: column; }
+      .card-links { gap: var(--sp-2) var(--sp-4); }
+    }
+
+    /* Telas muito estreitas (≤ 380px) */
+    @media (max-width: 380px) {
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; }
+      .brand { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Juan Vieira — início">~/<span>juan-vieira</span>/</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#formacao">Formação</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li class="menu-cta"><a class="btn btn--primary" href="https://wa.me/5541988066001?text=Ol%C3%A1%20Juan!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Pedir orçamento pelo WhatsApp">Conecte-se <span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--cta" href="https://wa.me/5541988066001?text=Ol%C3%A1%20Juan!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Pedir orçamento pelo WhatsApp">Conecte-se <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="section-label">/inicio</p>
+          <h1 id="hero-title">Olá! Sou o Juan Vieira.</h1>
+          <p class="lead">Sou desenvolvedor web e estudante de ADS e Design com foco em desenvolvimento web Full Stack, front-end e mobile. Construo soluções funcionais, práticas e escaláveis usando HTML, CSS e JS, aprendendo de forma orientada a projetos reais e transformando ideias em produtos que funcionam.</p>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="#sobre">Saber mais sobre mim <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#projetos">Ver projetos <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <aside class="code-card reveal" aria-label="Cartão de status">
+          <div class="code-card__bar">
+            <span class="dot dot--r" aria-hidden="true"></span>
+            <span class="dot dot--y" aria-hidden="true"></span>
+            <span class="dot dot--g" aria-hidden="true"></span>
+            <span class="file">Profile.tsx</span>
+          </div>
+          <div class="code-card__body">
+            <div><span class="c">// Profile.tsx</span></div>
+            <div><span class="k">const</span> juan = {</div>
+            <div>&nbsp;&nbsp;role: <span class="s">"Desenvolvedor Web"</span>,</div>
+            <div>&nbsp;&nbsp;local: <span class="s">"Curitiba"</span>,</div>
+            <div>};</div>
+            <span class="status-pill"><span class="live" aria-hidden="true"></span> disponível para projetos e oportunidades.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" aria-labelledby="sobre-title">
+      <div class="container reveal">
+        <p class="section-label">/about</p>
+        <h2 id="sobre-title">Sobre mim</h2>
+        <div class="about-text" style="margin-top: var(--sp-6);">
+          <p>Sou desenvolvedor web apaixonado por design, atualmente focado em web design.</p>
+          <p>Meu aprendizado é orientado a projetos práticos, o que me permite consolidar conceitos aplicando-os em soluções reais.</p>
+          <p>Gosto de me desenvolver e busco sempre resolver problemas, escrever código limpo e criar boas experiências.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container reveal">
+        <p class="section-label">/skills</p>
+        <h2 id="skills-title">Skills.tsx — Tecnologias</h2>
+        <p class="lead" style="margin-top: var(--sp-3);">Ferramentas e tecnologias que utilizo no dia a dia.</p>
+
+        <div class="skill-group">
+          <h3>Front-end</h3>
+          <ul class="chips" style="list-style:none; padding:0; margin-top:0;">
+            <li class="chip">JavaScript</li>
+            <li class="chip">TypeScript</li>
+            <li class="chip">React</li>
+            <li class="chip">Node.js</li>
+            <li class="chip">HTML5 / CSS3</li>
+            <li class="chip">Git</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>UX/UI</h3>
+          <ul class="chips" style="list-style:none; padding:0; margin-top:0;">
+            <li class="chip">Figma</li>
+            <li class="chip">Photoshop</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIÊNCIA ===================== -->
+    <section id="experiencia" aria-labelledby="xp-title">
+      <div class="container reveal">
+        <p class="section-label">/experience</p>
+        <h2 id="xp-title">Experiência</h2>
+        <div class="xp">
+          <article class="xp-item">
+            <div class="xp-head">
+              <h3>Desenvolvedor Web &amp; Automação — Projetos Freelance e Pessoais</h3>
+              <span class="xp-period">2025 – Atual</span>
+            </div>
+            <p>Desenvolvo landing pages modernas e responsivas com foco em conversão, desempenho e experiência do usuário. Atuo desde a estruturação visual até a implementação de animações, integrações e otimizações para dispositivos móveis.</p>
+            <p>Também desenvolvo automações para processos internos e agentes de atendimento via WhatsApp, utilizando inteligência artificial para qualificação de leads, atendimento 24/7 e redução de tarefas manuais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section id="projetos" aria-labelledby="proj-title">
+      <div class="container reveal">
+        <p class="section-label">/projects</p>
+        <h2 id="proj-title">FeaturedProjects.tsx — Projetos em destaque</h2>
+        <p class="lead" style="margin-top: var(--sp-3);">Uma seleção dos projetos que melhor representam meu trabalho.</p>
+
+        <div class="projects-grid">
+          <!-- Projeto 1 -->
+          <article class="card">
+            <a class="thumb thumb--media" href="projects/civic-type-r/index.html" aria-label="Abrir a Landing Page do Civic Type R">
+              <img loading="lazy" src="projects/civic-type-r/assets/capa-portfolio.jpeg" alt="Honda Civic Type R branco em vista três-quartos traseira, com aerofólio e escapamento triplo, sobre fundo escuro — prévia da landing page do projeto" />
+            </a>
+            <div class="card-body">
+              <h3>Landing Page - Civic Type R</h3>
+              <p>Landing page premium inspirada no Honda Civic Type R, com design moderno, animações interativas ligadas ao scroll, troca dinâmica de cores do veículo e foco em performance visual.</p>
+              <p>Projeto desenvolvido para demonstrar domínio em UI/UX, desenvolvimento front-end avançado e experiências imersivas voltadas para conversão e apresentação de produto.</p>
+              <div class="card-tags">
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                <span class="chip">JS</span>
+              </div>
+              <div class="card-foot card-links">
+                <a class="link-inline" href="projects/civic-type-r/index.html">Ver ao vivo <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="link-inline" href="https://github.com/Rjuanpv/Website-Civic-Type-R" target="_blank" rel="noopener noreferrer">Código no GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="card">
+            <div class="thumb thumb--soon" role="img" aria-label="Espaço reservado para próximo projeto">
+              <span class="glyph" aria-hidden="true">Em breve</span>
+            </div>
+            <div class="card-body">
+              <h3>Novo projeto</h3>
+              <p>Em breve.</p>
+              <div class="card-foot">
+                <span class="caption">Em desenvolvimento</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="card">
+            <div class="thumb thumb--soon" role="img" aria-label="Espaço reservado para próximo projeto">
+              <span class="glyph" aria-hidden="true">Em breve</span>
+            </div>
+            <div class="card-body">
+              <h3>Novo projeto</h3>
+              <p>Em breve.</p>
+              <div class="card-foot">
+                <span class="caption">Em desenvolvimento</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-cta">
+          <a class="btn btn--ghost" href="https://github.com/rjuanpv" target="_blank" rel="noopener noreferrer">Ver todos os projetos <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMMITS / ATIVIDADE ===================== -->
+    <section id="commits" aria-labelledby="commits-title">
+      <div class="container reveal">
+        <p class="section-label">/activity</p>
+        <h2 id="commits-title">Commits.tsx — Atividade recente</h2>
+        <div class="commits-box">
+          <p style="margin:0; color: var(--text-body);">Acompanhe meus commits e contribuições mais recentes.</p>
+          <a class="btn btn--ghost" href="https://github.com/rjuanpv" target="_blank" rel="noopener noreferrer">github.com/rjuanpv <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FORMAÇÃO ===================== -->
+    <section id="formacao" aria-labelledby="edu-title">
+      <div class="container reveal">
+        <p class="section-label">/education</p>
+        <h2 id="edu-title">Formação &amp; Certificados</h2>
+        <div class="edu-list">
+          <article class="edu-item">
+            <h3>Análise e Desenvolvimento de Sistemas (ADS) &amp; Design</h3>
+            <span class="caption">Em andamento</span>
+            <p>Formação com foco em desenvolvimento web Full Stack, front-end, mobile e design.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" aria-labelledby="contato-title">
+      <div class="container reveal">
+        <p class="section-label">/contact</p>
+        <h2 id="contato-title">Vamos conversar?</h2>
+        <div class="contact-grid">
+          <div class="contact-text">
+            <p style="margin-top: var(--sp-4);">Estou aberto a novos projetos, oportunidades, freelas e colaborações. Se quiser trocar uma ideia ou trabalhar comigo, é só chamar.</p>
+            <div class="socials">
+              <a class="social-pill social-pill--wpp" href="https://wa.me/5541988066001?text=Ol%C3%A1%20Juan!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Pedir orçamento pelo WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24Zm-4.5 4.43c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.38 4.62 2.62 1.03 3.16.83 3.73.78.57-.05 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37-.31-.16-1.84-.91-2.13-1.01-.29-.1-.5-.16-.71.16-.21.31-.81 1.01-1 1.22-.18.21-.37.23-.68.08-.31-.16-1.32-.49-2.51-1.55-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.63.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.7-.96-2.32-.25-.6-.5-.52-.71-.53l-.6-.01Z"/></svg>
+                WhatsApp: pedir orçamento
+              </a>
+              <a class="social-pill" href="mailto:juan.vieira200328@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                juan.vieira200328@gmail.com
+              </a>
+              <a class="social-pill" href="https://github.com/rjuanpv" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2Z"/></svg>
+                rjuanpv
+              </a>
+            </div>
+          </div>
+
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Nome</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Seu nome" required />
+            </div>
+            <div class="field">
+              <label for="cf-email">E-mail</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+            </div>
+            <div class="field">
+              <label for="cf-msg">Mensagem</label>
+              <textarea id="cf-msg" name="message" placeholder="Conte sobre seu projeto ou ideia..." required></textarea>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit">Enviar mensagem <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Juan Vieira. Todos os direitos reservados.</p>
+      <p class="footer-meta">main · UTF-8 · LF · feito com HTML, CSS e JS</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Menu mobile ---------- */
+      var toggle = document.getElementById("nav-toggle");
+      var menu = document.getElementById("nav-menu");
+
+      function closeMenu() {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menu");
+      }
+      function openMenu() {
+        menu.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Fechar menu");
+      }
+
+      toggle.addEventListener("click", function () {
+        if (menu.classList.contains("open")) { closeMenu(); } else { openMenu(); }
+      });
+
+      // Fecha ao clicar num link do menu (mobile)
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) { closeMenu(); }
+      });
+
+      // Fecha com Escape (acessibilidade por teclado)
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+
+      // Fecha o menu ao voltar para largura de desktop (evita estado preso)
+      var mq = window.matchMedia("(min-width: 901px)");
+      function handleMq(e) { if (e.matches && menu.classList.contains("open")) { closeMenu(); } }
+      if (mq.addEventListener) { mq.addEventListener("change", handleMq); }
+      else if (mq.addListener) { mq.addListener(handleMq); }
+
+      /* ---------- Reveal sutil ao rolar ---------- */
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealEls = document.querySelectorAll(".reveal");
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      /* ---------- Validação leve do formulário ---------- */
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("form-status");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        status.className = "form-status";
+
+        if (!name || !email || !message) {
+          status.textContent = "Preencha todos os campos.";
+          status.classList.add("err");
+          return;
+        }
+        if (!emailOk) {
+          status.textContent = "Informe um e-mail válido.";
+          status.classList.add("err");
+          return;
+        }
+
+        // Sem backend: abre o cliente de e-mail com a mensagem.
+        var subject = encodeURIComponent("Contato do portfólio — " + name);
+        var body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+        window.location.href = "mailto:juan.vieira200328@gmail.com?subject=" + subject + "&body=" + body;
+
+        status.textContent = "Abrindo seu aplicativo de e-mail...";
+        status.classList.add("ok");
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

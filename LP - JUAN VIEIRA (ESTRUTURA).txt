@@ -1,0 +1,249 @@
+LP - JUAN VIEIRA (ESTRUTURA)
+
+Landing Page — Juan Vieira
+
+
+Estrutura de seções e textos prontos para desenvolvimento.
+Inspirada no portfólio de referência (conceito "editor de código").
+Itens entre [colchetes] = preencher com suas informações reais.
+
+
+
+
+0. Cabeçalho / Navegação (Header)
+
+Logo / Marca: ~/juan-vieira/ ou apenas Juan Vieira
+
+Menu:
+
+
+Início
+Sobre
+Experiência
+Projetos
+Formação
+Contato
+
+
+Botão de destaque: Conecte-se →
+
+
+1. Hero / Apresentação (Início)
+
+Título principal:
+
+
+Olá! Sou o Juan Vieira.
+
+
+
+Subtítulo / Parágrafo de apresentação:
+
+
+[Sou desenvolvedor web / estudante de ADS e Design] com foco em [desenvolvimento web Full Stack, front-end, mobile]. Construo soluções [funcionais / práticas / escaláveis] usando [HTML, CSS, JS], aprendendo de forma orientada a projetos reais e transformando ideias em produtos que funcionam.
+
+
+
+Chamadas para ação (CTAs):
+
+
+Saber mais sobre mim →
+Ver projetos →
+
+
+Mini destaque lateral (opcional, estilo "card de código"):
+
+
+Profile.tsx — disponível para projetos e oportunidades.
+
+
+
+
+2. Sobre (Sobre mim)
+
+Título da seção: Sobre mim
+
+Texto:
+
+
+[Conte sua história em 2–3 parágrafos curtos. Sugestão de roteiro:]
+
+Quem você é e o que faz hoje. Ex.: "Sou desenvolvedor web apaixonado por design, atualmente focado em web design."
+
+Como você trabalha e aprende. Ex.: "Meu aprendizado é orientado a projetos práticos, o que me permite consolidar conceitos aplicando-os em soluções reais."
+
+Um toque pessoal / o que te motiva. Ex.: "Gosto de me desenvolver e busco sempre [valor que te define: resolver problemas, escrever código limpo, criar boas experiências]."
+
+
+
+Mini-bio (versão curta, para meta/rodapé):
+
+
+Desenvolvedor web em Curitiba. Foco em Landing pages e automações.
+
+
+
+
+3. Skills / Tecnologias
+
+Título da seção: Skills.tsx — Tecnologias
+
+Texto introdutório (opcional):
+
+
+Ferramentas e tecnologias que utilizo no dia a dia.
+
+
+
+Lista de tecnologias (substitua pelas suas — exemplos da referência abaixo):
+
+
+JavaScript
+TypeScript
+React
+Node.js
+HTML5 / CSS3
+Git
+
+UX/UI
+
+Figma
+Photoshop
+
+
+Dica: agrupe por categoria se preferir — Front-end, Back-end, Banco de dados, Ferramentas.
+
+
+
+
+4. Experiência
+
+Título da seção: Experiência
+
+Desenvolvedor Web & Automação — Projetos Freelance e Pessoais
+2025 – Atual
+
+Desenvolvo landing pages modernas e responsivas com foco em conversão, desempenho e experiência do usuário. Atuo desde a estruturação visual até a implementação de animações, integrações e otimizações para dispositivos móveis.
+
+Também desenvolvo automações para processos internos e agentes de atendimento via WhatsApp, utilizando inteligência artificial para qualificação de leads, atendimento 24/7 e redução de tarefas manuais.
+
+
+
+5. Projetos em Destaque (seção principal)
+
+Título da seção: FeaturedProjects.tsx — Projetos em destaque
+
+Texto introdutório:
+
+
+Uma seleção dos projetos que melhor representam meu trabalho.
+
+
+
+Formato de card (repita para cada projeto):
+
+Projeto 1 — Landing Page - Civic Type R
+
+
+Descrição: Landing page premium inspirada no Honda Civic Type R, com design moderno, animações interativas ligadas ao scroll, troca dinâmica de cores do veículo e foco em performance visual.
+
+Projeto desenvolvido para demonstrar domínio em UI/UX, desenvolvimento front-end avançado e experiências imersivas voltadas para conversão e apresentação de produto.
+
+Tecnologias: HTML, CSS, E JS
+Links: https://github.com/Rjuanpv/Website-Civic-Type-R
+
+
+
+Projeto 2 — [Nome do Projeto]
+
+
+Descrição: [...]
+Tecnologias: [...]
+Links: [Ver ao vivo →] · [Código no GitHub →]
+
+
+
+Projeto 3 — [Nome do Projeto]
+
+
+Descrição: [...]
+Tecnologias: [...]
+Links: [Ver ao vivo →] · [Código no GitHub →]
+
+
+
+CTA da seção: Ver todos os projetos →
+
+
+6. Atividade / GitHub (opcional)
+
+Título da seção: Commits.tsx — Atividade recente
+
+Texto:
+
+
+Acompanhe meus commits e contribuições mais recentes.
+
+
+
+Link: github.com/rjuanpv
+
+
+7. Formação (opcional)
+
+Título da seção: Formação & Certificados
+
+Formato sugerido (repita por item):
+[Curso / Graduação] — [Instituição]
+[Período ou ano de conclusão]
+
+
+[Breve descrição ou foco do curso, se relevant.]
+
+
+
+
+8. Contato / Conecte-se
+
+Título da seção: Vamos conversar?
+
+Texto:
+
+
+Estou aberto a [novos projetos / oportunidades / freelas / colaborações]. Se quiser trocar uma ideia ou trabalhar comigo, é só chamar.
+
+
+
+Canais:
+
+
+E-mail: juan.vieira200328@gmail.com
+GitHub: rjuanpv
+
+
+CTA: Enviar mensagem →
+
+
+9. Rodapé (Footer)
+
+Texto:
+
+
+© 2026 Juan Vieira. Todos os direitos reservados.
+
+
+
+Detalhe estilizado (opcional, mantendo o tema "editor de código"):
+
+
+main · UTF-8 · LF · feito com [sua stack]
+
+
+
+
+Observações de tom e estilo
+
+
+Tema visual de referência: editor de código (nomes de seção tipo Arquivo.tsx, prompt de terminal ~/, indicadores de rodapé). Mantenha se combinar com sua identidade; remova se quiser algo mais clean.
+Tom de voz: direto, pessoal e confiante, sem exageros. Frases curtas funcionam melhor.
+CTAs: sempre com seta → e verbo de ação para guiar o visitante.

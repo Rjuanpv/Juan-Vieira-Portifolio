@@ -1,0 +1,92 @@
+Design System:
+
+Design System — Portfólio Dev "Dark Terminal"
+A identidade é dark mode, minimalista e com pegada de terminal/código: monocromática (preto, branco e cinzas), com a cor vindo só das imagens dos projetos. Pílulas arredondadas, cards sutis e rótulos de seção no estilo ... /about ... reforçam o clima técnico.
+1. Cores
+A interface é praticamente monocromática — o contraste branco-sobre-preto é o que organiza a hierarquia. O acento (roxo/azul) aparece nas imagens e pode ser usado pontualmente em estados interativos.
+Paleta principal (neutros)
+
+Fundo / Background — #0A0A0A (quase preto)
+Superfície de cards — #161616
+Superfície elevada / hover — #1F1F1F
+Bordas e divisores — #2A2A2A
+
+Paleta de texto
+
+Texto primário (títulos, CTA) — #FFFFFF
+Texto de corpo — #E5E5E5
+Texto secundário / labels — #8A8A8A
+Texto desabilitado — #5C5C5C
+
+Paleta de suporte (ações e estados)
+
+Botão sólido (fundo) — #FFFFFF com texto #000000
+Acento / destaque interativo — #7B61FF (roxo, extraído do gradiente das imagens)
+Acento secundário — #5B8DEF (azul)
+Sucesso — #3FB950 · Erro — #F85149 (sugestões para formulários/feedback)
+
+
+Dica de contraste: mantenha texto secundário em #8A8A8A ou mais claro para passar no WCAG AA sobre #0A0A0A.
+
+2. Tipografia
+O layout mistura uma sans-serif geométrica nos títulos com uma monoespaçada no corpo/tags — o que dá o ar "code-first". Sugestões de fontes similares (gratuitas, Google Fonts):
+
+Títulos / Display: Space Grotesk (alternativas: Clash Display, General Sans)
+Corpo, labels e tags: JetBrains Mono (alternativas: Space Mono, IBM Plex Mono)
+
+Hierarquia sugerida (base 16px, escala ~1.25):
+
+H1 — Display · 40–48px · peso 700 · line-height 1.1 · ex.: "Full-stack Developer"
+H2 — Seção · 28–32px · peso 700 · ex.: "Work", "Articles"
+H3 — Título de card · 18–20px · peso 600
+Body / parágrafo · 15–16px · peso 400 · line-height 1.5
+Caption / tag / label · 12–13px · peso 400 · mono · letra com leve letter-spacing (0.02em)
+Rótulo de seção · 13px mono, cinza, no padrão ... /projects ...
+
+3. Componentes
+Botões
+
+Primário (pílula sólida): fundo #FFFFFF, texto #000000, totalmente arredondado (border-radius: 999px), padding ~12px 24px. Ex.: "Projects", "Read more".
+Ícone circular (seta): botão redondo com borda 1px #2A2A2A, fundo transparente, ícone → ou ↗ em branco. Geralmente acompanha o primário.
+Ghost / tag clicável: texto branco, sem fundo, com borda sutil.
+Estados: hover = leve clareamento do fundo / borda passa a #7B61FF; focus = anel de foco com o acento.
+
+Inputs de formulário (para a seção de contato)
+
+Fundo #161616, borda 1px #2A2A2A, texto branco, placeholder #8A8A8A.
+border-radius: 10–12px, padding ~14px 16px, fonte mono.
+Foco: borda muda para #7B61FF (ou branco), sem brilho exagerado.
+
+Cards (projetos, artigos)
+
+Fundo #161616, borda 1px #2A2A2A, border-radius: 16px, padding ~20px.
+Estrutura: título (H3) → descrição curta (body cinza) → ação ("Read more" + seta).
+Tags/chips internas: pílulas com borda 1px #2A2A2A, texto mono pequeno, totalmente arredondadas, fundo transparente (ex.: Golang, TypeScript, PostgreSQL).
+
+4. Estética (tokens visuais)
+Arredondamento (border-radius)
+
+Botões e chips/tags: 999px (pílula total)
+Cards e inputs: 16px (cards) / 12px (inputs)
+Imagens e thumbnails: 16–20px
+Avatares/imagens orgânicas: alguns elementos usam cantos bem altos (24px+) ou formas blob.
+
+Sombras
+
+Em dark UI, a profundidade vem de borda + leve mudança de fundo, não de sombra pesada.
+Use sombra só sutil em elementos flutuantes: 0 4px 24px rgba(0,0,0,0.4).
+Opcional: glow discreto do acento em hover de CTA — 0 0 0 1px #7B61FF.
+
+Espaçamentos (grid de 8px)
+
+Escala: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64px.
+Entre seções: 48–64px. Padding interno de cards: 20–24px. Gap entre tags: 8px.
+Margem lateral da tela (mobile): 20–24px.
+
+5. Foco em usabilidade (portfólio que gera contato)
+
+CTA sempre visível e único por bloco: o botão branco sólido deve ser o elemento de maior contraste — reserve-o para a ação principal ("Ver projetos", "Read more", "Entrar em contato").
+Escaneabilidade: títulos grandes + descrições curtas + tags de stack permitem que um recrutador entenda cada projeto em segundos.
+Hierarquia de leitura: branco = importante, cinza = secundário. Não use o acento roxo em texto longo (cansa a leitura no escuro).
+Contato sem fricção: ícones de redes em pílulas tocáveis (mín. 44×44px de área de toque) e formulário curto. A jornada ideal termina na seção de contato.
+Consistência das pílulas: botões, tags e links sociais compartilham o mesmo arredondamento — isso amarra a identidade.

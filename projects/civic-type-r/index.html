@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Honda Civic Type R — Sem limites. Conheça performance, tecnologia, segurança, conforto e design do carro com tração dianteira mais rápido do mundo.">
+<meta name="theme-color" content="#000000">
+<title>Honda Civic Type R — Sem limites.</title>
+
+<!-- Tipografia do design system: Barlow Condensed (display), Inter (corpo), Bebas Neue (acento Type R).
+     Única requisição externa para fidelidade tipográfica; fallbacks de sistema garantem render offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  /* Cores — paleta principal */
+  --red:#E60012;
+  --red-hover:#B3000E;
+  --black:#000000;
+  --white:#FFFFFF;
+  /* Cores — paleta secundária */
+  --graphite:#1A1A1A;
+  --charcoal:#333333;
+  --gray-med:#666666;
+  --gray-light:#F5F5F5;
+  /* Cores — paleta de suporte */
+  --midnight:#1E3A5F;
+  --wine:#8B0000;
+  --silver:#C0C0C0;
+  --type-r-red:#FF0033;
+
+  /* Espaçamentos — escala 8pt */
+  --space-2xs:4px;
+  --space-xs:8px;
+  --space-sm:16px;
+  --space-md:24px;
+  --space-lg:32px;
+  --space-xl:48px;
+  --space-2xl:64px;
+  --space-3xl:96px;
+  --space-4xl:128px;
+
+  /* Sombras */
+  --shadow-xs:0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm:0 4px 8px rgba(0,0,0,0.08);
+  --shadow-md:0 8px 16px rgba(0,0,0,0.12);
+  --shadow-lg:0 16px 32px rgba(0,0,0,0.16);
+  --shadow-xl:0 24px 48px rgba(0,0,0,0.24);
+
+  /* Tipografia */
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-accent:"Bebas Neue","Barlow Condensed",sans-serif;
+
+  /* Layout */
+  --container:1280px;
+  --pad-x:64px;
+  --header-h:72px;
+  --gradient-img:linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.85) 100%);
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--charcoal);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto;}
+ul{list-style:none;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+/* Acessibilidade: foco visível por teclado */
+:focus-visible{outline:3px solid var(--type-r-red);outline-offset:2px;border-radius:2px;}
+
+.skip-link{
+  position:absolute;left:var(--space-sm);top:-60px;z-index:200;
+  background:var(--red);color:#fff;padding:12px 20px;border-radius:4px;
+  font-weight:700;transition:top .2s ease;
+}
+.skip-link:focus{top:var(--space-sm);}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ============================================================
+   TIPOGRAFIA
+   ============================================================ */
+.display{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(48px,8vw,96px);
+  line-height:.95;
+  letter-spacing:-0.02em;
+  text-transform:uppercase;
+}
+h1,.h1{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(40px,5vw,56px);line-height:1.05;letter-spacing:-0.02em;
+}
+h2,.h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(32px,4vw,40px);line-height:1.1;letter-spacing:-0.02em;
+}
+h3,.h3{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(24px,3vw,28px);line-height:1.15;letter-spacing:-0.01em;
+}
+h4,.h4{font-family:var(--font-body);font-weight:600;font-size:clamp(18px,2vw,20px);line-height:1.3;}
+.body-lg{font-size:clamp(16px,2vw,18px);line-height:1.65;}
+.body-sm{font-size:14px;line-height:1.6;}
+.caption{font-size:12px;line-height:1.5;color:var(--gray-med);}
+.label{
+  font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;
+}
+.eyebrow{
+  display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--red);margin-bottom:var(--space-sm);
+}
+.eyebrow::before{content:"";display:inline-block;width:24px;height:2px;background:var(--red);vertical-align:middle;margin-right:10px;}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container{max-width:var(--container);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x);}
+section{padding-block:var(--space-3xl);scroll-margin-top:var(--header-h);}
+.section-head{max-width:760px;margin-bottom:var(--space-2xl);}
+.section-head .body-lg{margin-top:var(--space-sm);color:inherit;opacity:.85;}
+
+/* Alternância de temas de seção */
+.bg-light{background:var(--gray-light);color:var(--charcoal);}
+.bg-white{background:var(--white);color:var(--charcoal);}
+.bg-dark{background:var(--black);color:var(--white);}
+.bg-graphite{background:var(--graphite);color:var(--white);}
+.bg-dark .caption,.bg-graphite .caption{color:var(--silver);}
+.bg-dark .eyebrow,.bg-graphite .eyebrow{color:#fff;}
+.bg-dark .eyebrow::before,.bg-graphite .eyebrow::before{background:var(--red);}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:16px 40px;border-radius:4px;
+  font-family:var(--font-body);font-size:14px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.08em;
+  transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease,box-shadow .3s ease;
+  text-align:center;white-space:nowrap;
+}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-primary:hover{background:var(--red-hover);}
+.btn-secondary{background:transparent;border:2px solid var(--red);color:var(--red);padding:14px 38px;}
+.btn-secondary:hover{background:var(--red);color:#fff;}
+.bg-dark .btn-secondary,.bg-graphite .btn-secondary{color:#fff;}
+.bg-dark .btn-secondary:hover,.bg-graphite .btn-secondary:hover{background:var(--red);border-color:var(--red);}
+.btn-ghost{
+  background:rgba(255,255,255,0.1);border:1px solid #fff;color:#fff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.22);}
+.btn-block{width:100%;}
+.btn-group{display:flex;flex-wrap:wrap;gap:var(--space-sm);}
+
+/* ============================================================
+   BADGES / PILLS
+   ============================================================ */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:20px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;
+}
+.badge-solid{background:var(--red);color:#fff;}
+.badge-outline{background:transparent;border:1px solid currentColor;color:var(--charcoal);}
+.bg-dark .badge-outline,.bg-graphite .badge-outline{color:#fff;border-color:rgba(255,255,255,.5);}
+.badge-premium{background:var(--midnight);color:#fff;}
+
+/* ============================================================
+   PLACEHOLDERS DE IMAGEM (aspecto premium automotivo)
+   ============================================================ */
+.media{
+  position:relative;overflow:hidden;border-radius:8px;background:var(--graphite);
+  aspect-ratio:16/10;
+}
+.media img{width:100%;height:100%;object-fit:cover;}
+.media::after{content:"";position:absolute;inset:0;background:var(--gradient-img);pointer-events:none;}
+.media .media-tag{position:absolute;left:var(--space-sm);bottom:var(--space-sm);z-index:1;}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:var(--header-h);
+  background:rgba(0,0,0,0.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  transition:background .3s ease;
+}
+.site-header.scrolled{background:rgba(0,0,0,0.96);}
+.nav{display:flex;align-items:center;gap:var(--space-lg);height:100%;
+  max-width:var(--container);margin:0 auto;padding-inline:var(--pad-x);}
+/* Logo oficial Honda: emblema cromado + wordmark "HONDA" vermelho (arte vetorial). */
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.brand-emblem{height:30px;width:auto;display:block;}
+.brand-word{height:17px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:var(--space-md);margin-left:auto;}
+.nav-links a{
+  color:rgba(255,255,255,0.82);font-size:14px;font-weight:600;
+  padding:6px 2px;position:relative;transition:color .3s ease;white-space:nowrap;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--red);transition:width .3s ease;}
+.nav-links a:hover,.nav-links a.active{color:#fff;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{margin-left:var(--space-md);}
+.nav-cta .btn{padding:10px 24px;min-height:40px;}
+
+.nav-toggle{
+  display:none;margin-left:auto;width:44px;height:44px;border-radius:4px;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.nav-toggle span{display:block;width:24px;height:2px;background:#fff;transition:transform .3s ease,opacity .3s ease;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+/* A "cena" é alta: a rolagem dentro dela controla tanto o quadro do carro (scrubbing)
+   quanto os capítulos de conteúdo que passam por cima. O carro (.stage-sticky) fica
+   colado na tela como fundo vivo enquanto os capítulos entram e saem. */
+.scroll-stage{position:relative;height:420vh;background:#000;}
+.stage-sticky{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  color:#fff;background:#000;
+}
+/* Canvas com a sequência de quadros — o JS desenha o quadro conforme o scroll.
+   Desenhar imagem é muito mais barato que seek de vídeo: scrub fluido e determinístico. */
+.hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;display:block;
+  opacity:0;transition:opacity .8s ease;
+}
+.hero-canvas.ready{opacity:1;}
+/* Barra de carregamento dos quadros (fina, no rodapé da hero). */
+.hero-loader{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:4;
+  background:rgba(255,255,255,0.08);opacity:1;transition:opacity .5s ease;pointer-events:none;}
+.hero-loader span{display:block;height:100%;width:0;background:var(--red);transition:width .2s ease;}
+.hero-loader.done{opacity:0;}
+/* Gradientes que dão contraste ao texto sobre o carro, sem bordas duras. */
+.stage-sticky::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.18) 20%,transparent 46%,rgba(0,0,0,0.55) 82%,#000 100%),
+    linear-gradient(90deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.25) 38%,transparent 62%);}
+/* Vinheta de canto: foca o carro ao centro e funde os cantos no ambiente */
+.stage-sticky::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 95% at 50% 42%,transparent 55%,rgba(0,0,0,0.55) 100%);}
+
+/* Capítulos sobrepostos ao carro — empilhados no mesmo espaço, opacidade via JS. */
+.chapters{position:absolute;inset:0;z-index:2;}
+.chapter{position:absolute;inset:0;display:flex;align-items:center;
+  opacity:0;pointer-events:none;will-change:opacity,transform;}
+.chapter-inner{position:relative;width:100%;max-width:var(--container);
+  margin:0 auto;padding:var(--header-h) var(--pad-x) 0;}
+.chapter-title{font-family:var(--font-display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-0.02em;color:#fff;
+  max-width:16ch;text-shadow:0 2px 30px rgba(0,0,0,0.7);}
+.chapter-title .accent{color:var(--type-r-red);text-shadow:0 0 22px rgba(255,0,51,0.35);}
+.chapter-lead{font-size:clamp(16px,2vw,20px);line-height:1.6;color:#eaeaea;
+  max-width:50ch;margin-top:var(--space-md);text-shadow:0 2px 24px rgba(0,0,0,0.6);}
+.chapter-stat{display:flex;align-items:flex-end;gap:10px;line-height:.9;margin:var(--space-xs) 0;}
+.chapter-stat .num{font-family:var(--font-display);font-weight:800;letter-spacing:-0.03em;
+  font-size:clamp(96px,20vw,228px);color:#fff;text-shadow:0 4px 40px rgba(0,0,0,0.6);}
+.chapter-stat .unit{font-family:var(--font-accent);font-size:clamp(34px,6vw,72px);
+  color:var(--type-r-red);padding-bottom:.18em;text-shadow:0 0 22px rgba(255,0,51,0.35);}
+
+/* Camada que escurece a cena no fim, para a entrega ao site ser suave. */
+.stage-dissolve{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;}
+
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:760px;}
+.hero-copy .badge{margin-bottom:var(--space-md);}
+.hero-copy h1{margin-bottom:var(--space-xs);}
+
+/* Legibilidade e harmonia do texto sobre o vídeo */
+.hero-copy h1,.hero-copy .hero-tagline{text-shadow:0 2px 30px rgba(0,0,0,0.7);}
+.hero-tagline{opacity:.96;}
+
+/* Micro-animações — entrada escalonada e suave do conteúdo (uma vez só) */
+.hero-copy > *{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both;}
+.hero-copy > .badge{animation-delay:.20s;}
+.hero-copy > h1{animation-delay:.40s;}
+.hero-copy > .hero-tagline{animation-delay:.62s;}
+.hero-copy > .btn{animation-delay:.84s;}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+/* Acento "Type R" — brilho que assenta em uma única passada (sem loop) */
+.hero-model .accent{text-shadow:0 0 18px rgba(255,0,51,0.32);animation:accentGlow 1.6s ease-out 1s both;}
+@keyframes accentGlow{from{text-shadow:0 0 0 rgba(255,0,51,0);}to{text-shadow:0 0 18px rgba(255,0,51,0.32);}}
+/* CTA do hero — leve elevação no hover */
+.stage-sticky .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(230,0,18,0.42);}
+.hero-model{
+  font-family:var(--font-display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:-0.02em;
+}
+.hero-model .accent{color:var(--type-r-red);}
+.hero-tagline{
+  font-family:var(--font-accent);font-size:clamp(34px,6vw,68px);
+  letter-spacing:.02em;line-height:1;margin-bottom:var(--space-lg);color:#fff;
+}
+.scroll-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;
+  color:rgba(255,255,255,.7);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-hint .mouse{width:22px;height:36px;border:2px solid rgba(255,255,255,.6);border-radius:12px;position:relative;}
+.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:scrollDot 1.6s ease infinite;}
+@keyframes scrollDot{0%{opacity:0;transform:translate(-50%,0);}40%{opacity:1;}80%{opacity:0;transform:translate(-50%,12px);}100%{opacity:0;}}
+
+/* ============================================================
+   DESPERTAR — seção cinematográfica scroll-driven (canvas + camadas)
+   ============================================================ */
+.awaken{position:relative;height:220vh;background:#000;}
+.awaken-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;}
+/* Canvas com os quadros do carro (mesma técnica de sequência de imagens da hero). */
+.awaken-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;}
+.aw-layer{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform;}
+/* Brilho vermelho do ambiente (neon lateral) — surge com o scroll. */
+.aw-ambient{z-index:1;opacity:0;mix-blend-mode:screen;
+  background:
+    radial-gradient(70% 120% at 0% 50%, rgba(230,0,18,.45), transparent 55%),
+    radial-gradient(70% 120% at 100% 50%, rgba(230,0,18,.45), transparent 55%),
+    radial-gradient(120% 80% at 50% 122%, rgba(230,0,18,.18), transparent 60%);}
+/* Véu de escuridão — começa quase opaco; ergue com o scroll (o carro "emerge"). */
+.aw-veil{z-index:2;opacity:.93;
+  background:radial-gradient(125% 92% at 50% 56%, rgba(0,0,0,.5), #000 72%);}
+/* Faróis — blooms brancos que ACENDEM no ponto de reveal (mix screen = luz). */
+.aw-beam{z-index:3;opacity:0;mix-blend-mode:screen;inset:auto;top:58%;
+  width:46vmax;height:46vmax;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at center, rgba(255,255,255,.95), rgba(206,226,255,.30) 26%, transparent 60%);}
+.aw-beam-l{left:31%;}
+.aw-beam-r{left:69%;}
+/* Grão de filme sutil e estático (textura cinematográfica, sem animar). */
+.aw-grain{z-index:4;opacity:.05;mix-blend-mode:overlay;background-size:200px 200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* Legenda — entra depois do reveal dos faróis. */
+.awaken-copy{position:absolute;z-index:5;left:0;right:0;bottom:var(--space-3xl);
+  max-width:var(--container);margin:0 auto;padding:0 var(--pad-x);color:#fff;opacity:0;}
+.awaken-title{font-family:var(--font-display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(40px,6vw,80px);line-height:.95;letter-spacing:-0.02em;text-shadow:0 2px 30px rgba(0,0,0,.7);}
+.awaken-lead{max-width:46ch;margin-top:var(--space-sm);font-size:clamp(16px,2vw,20px);
+  color:#eaeaea;text-shadow:0 2px 24px rgba(0,0,0,.7);}
+.awaken-loader{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:6;
+  background:rgba(255,255,255,.08);opacity:1;transition:opacity .5s ease;pointer-events:none;}
+.awaken-loader span{display:block;height:100%;width:0;background:var(--red);transition:width .2s ease;}
+.awaken-loader.done{opacity:0;}
+@media (max-width:767px){.awaken{height:175vh;}.awaken-sticky{height:100svh;}}
+
+/* ============================================================
+   GRIDS / CARDS
+   ============================================================ */
+.grid{display:grid;gap:var(--space-lg);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+
+.card{
+  background:var(--white);border-radius:8px;overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.card .card-body{padding:var(--space-md);display:flex;flex-direction:column;gap:var(--space-xs);flex:1;}
+.card h3{margin-top:var(--space-2xs);}
+.card .card-body .btn{margin-top:auto;}
+.card-dark{background:var(--graphite);color:#fff;}
+.card-dark .caption{color:var(--silver);}
+
+/* Lista de features (título + descrição) */
+.feature-list{display:grid;gap:var(--space-lg);grid-template-columns:repeat(2,1fr);}
+.feature{
+  padding:var(--space-md);border-radius:8px;background:var(--white);
+  box-shadow:var(--shadow-xs);border-left:3px solid var(--red);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.feature h3{font-size:20px;margin-bottom:var(--space-2xs);color:var(--graphite);}
+.feature p{font-size:15px;color:var(--gray-med);}
+.bg-dark .feature,.bg-graphite .feature{background:rgba(255,255,255,0.04);box-shadow:none;}
+.bg-dark .feature h3,.bg-graphite .feature h3{color:#fff;}
+.bg-dark .feature p,.bg-graphite .feature p{color:var(--silver);}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tablist{
+  display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-xl);
+  border-bottom:1px solid rgba(0,0,0,0.1);
+}
+.bg-dark .tablist,.bg-graphite .tablist{border-bottom-color:rgba(255,255,255,0.15);}
+.tab{
+  position:relative;padding:14px 22px;min-height:48px;
+  font-family:var(--font-display);font-weight:700;font-size:18px;
+  text-transform:uppercase;letter-spacing:.03em;color:var(--gray-med);
+  background:none;border:none;transition:color .3s ease;
+}
+.bg-dark .tab,.bg-graphite .tab{color:var(--silver);}
+.tab::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+.tab[aria-selected="true"]{color:var(--red);}
+.bg-dark .tab[aria-selected="true"],.bg-graphite .tab[aria-selected="true"]{color:#fff;}
+.tab[aria-selected="true"]::after{transform:scaleX(1);}
+.tab:hover{color:var(--red);}
+.bg-dark .tab:hover,.bg-graphite .tab:hover{color:#fff;}
+.tabpanel{animation:fadeUp .4s ease both;}
+.tabpanel[hidden]{display:none;}
+
+/* ============================================================
+   SPLIT (texto + mídia)
+   ============================================================ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;}
+.split.reverse .split-media{order:-1;}
+.split-media .media{aspect-ratio:4/3;}
+.store-badges{display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-md);}
+.store-badge{
+  display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;
+  font-size:13px;font-weight:600;
+}
+.store-badge svg{width:20px;height:20px;flex-shrink:0;}
+.bg-light .store-badge,.bg-white .store-badge{color:#fff;background:var(--black);border-color:var(--black);}
+
+.subfeatures{display:grid;gap:var(--space-md);margin-top:var(--space-lg);}
+.subfeature h4{color:inherit;margin-bottom:4px;}
+.subfeature p{font-size:15px;opacity:.85;}
+
+/* ============================================================
+   LISTA DE ITENS EM DESTAQUE
+   ============================================================ */
+.highlight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm) var(--space-lg);margin-top:var(--space-lg);}
+.highlight-grid li{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.bg-light .highlight-grid li,.bg-white .highlight-grid li{border-bottom-color:rgba(0,0,0,.08);}
+.highlight-grid .ico{flex-shrink:0;width:22px;height:22px;color:var(--red);margin-top:1px;}
+
+/* ============================================================
+   VERSÕES (destaque)
+   ============================================================ */
+.version-card{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:0;border-radius:16px;overflow:hidden;
+  background:#0c0c0e;border:1px solid rgba(255,255,255,.07);box-shadow:var(--shadow-xl);
+}
+.version-media{position:relative;min-height:440px;background:#0c0c0e;}
+.version-media .media{height:100%;border-radius:0;aspect-ratio:auto;background:#0c0c0e;}
+/* Cutout transparente do carro flutua sobre o fundo escuro do card — sem overlay. */
+.version-media .media::after{display:none;}
+/* Eyebrow sobreposto à imagem (canto superior esquerdo) */
+.version-eyebrow{position:absolute;top:var(--space-lg);left:var(--space-lg);z-index:2;margin:0;}
+.version-info{padding:var(--space-2xl) var(--space-xl);color:#fff;display:flex;flex-direction:column;gap:var(--space-sm);}
+.version-info .badge{align-self:flex-start;}
+.version-title{font-family:var(--font-display);font-weight:800;text-transform:uppercase;
+  letter-spacing:-.01em;line-height:.92;font-size:clamp(40px,5vw,64px);margin:4px 0 2px;}
+.version-title .accent{color:var(--type-r-red);}
+.version-color{display:flex;align-items:center;gap:10px;color:var(--silver);font-size:13px;
+  text-transform:uppercase;letter-spacing:.08em;}
+.version-color strong{color:#fff;font-weight:700;}
+/* Barra de especificações ao pé do card */
+.version-stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.25);}
+.vstat{display:flex;align-items:center;gap:12px;padding:var(--space-md) var(--space-lg);
+  border-left:1px solid rgba(255,255,255,.08);}
+.vstat:first-child{border-left:0;}
+.vstat .ico{width:26px;height:26px;color:var(--type-r-red);flex-shrink:0;}
+.vstat strong{display:block;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1;color:#fff;}
+.vstat span{display:block;font-size:11px;color:var(--silver);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+/* Seletor de cores: bolinhas que trocam a imagem do carro */
+.swatches{display:flex;gap:12px;margin-top:2px;}
+.swatch{width:30px;height:30px;border-radius:50%;background:var(--sw);padding:0;
+  border:2px solid rgba(255,255,255,.35);cursor:pointer;position:relative;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.swatch:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.75);}
+.swatch.is-active{border-color:#fff;box-shadow:0 0 0 2px var(--red);}
+.swatch:focus-visible{outline:3px solid var(--type-r-red);outline-offset:3px;}
+/* Troca suave da imagem do carro ao mudar a cor */
+#versaoCarro{transition:opacity .35s ease;object-fit:contain;object-position:center;}
+#versaoCarro.swapping{opacity:0;}
+.version-info ul{display:grid;gap:10px;margin:var(--space-sm) 0 var(--space-md);}
+.version-info ul li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#e8e8e8;}
+.version-info ul .ico{flex-shrink:0;width:22px;height:22px;color:#fff;background:var(--red);border-radius:50%;padding:4px;margin-top:1px;}
+
+/* Acessórios */
+.acc-group{margin-top:var(--space-lg);}
+.acc-group .label{color:var(--red);display:block;margin-bottom:var(--space-sm);}
+
+/* Galeria */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm);}
+.gallery-grid .media{aspect-ratio:4/3;cursor:pointer;}
+.gallery-grid .media:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto;}
+
+/* Catálogo / CTA faixa */
+.cta-band{text-align:center;}
+.cta-band .btn-group{justify-content:center;margin-top:var(--space-lg);}
+
+/* ============================================================
+   FORMULÁRIO DE INTERESSE
+   ============================================================ */
+.interest{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;}
+.form-card{background:var(--white);border-radius:12px;padding:var(--space-xl);box-shadow:var(--shadow-lg);}
+.field{margin-bottom:var(--space-md);}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:6px;}
+.field input,.field select{
+  width:100%;background:#fff;border:1px solid #CCCCCC;border-radius:4px;
+  padding:14px 16px;font-family:var(--font-body);font-size:15px;color:var(--graphite);
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.field input::placeholder{color:#999999;}
+.field input:focus,.field select:focus{
+  border:2px solid var(--red);outline:none;box-shadow:0 0 0 3px rgba(230,0,18,0.1);
+}
+.field .helper{font-size:12px;color:var(--gray-med);margin-top:6px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--gray-med);margin-bottom:var(--space-md);}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--red);flex-shrink:0;}
+.form-success{display:none;background:#FFF5F5;border:1px solid var(--red);color:var(--wine);
+  padding:var(--space-sm);border-radius:4px;margin-bottom:var(--space-md);font-size:14px;font-weight:600;}
+.form-success.show{display:block;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:var(--black);color:var(--silver);padding-block:var(--space-2xl) var(--space-xl);}
+.footer-top{display:flex;flex-wrap:wrap;gap:var(--space-lg);justify-content:space-between;align-items:center;
+  padding-bottom:var(--space-lg);border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:var(--space-lg);}
+.footer-nav{display:flex;flex-wrap:wrap;gap:var(--space-md);}
+.footer-nav a{color:rgba(255,255,255,.75);font-size:14px;transition:color .3s ease;}
+.footer-nav a:hover{color:#fff;}
+.legal{font-size:12px;line-height:1.6;color:var(--gray-med);max-width:980px;}
+.copyright{margin-top:var(--space-md);font-size:12px;color:var(--gray-med);}
+
+/* ============================================================
+   ANIMAÇÕES DE SCROLL
+   ============================================================ */
+/* Reveal on scroll — micro-animações premium.
+   Bloco: fade + leve subida com easing suave. */
+.reveal{opacity:0;transform:translateY(30px);
+  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);
+  will-change:opacity,transform;}
+.reveal.in-view{opacity:1;transform:none;}
+/* Cascata (stagger): o contêiner deixa de animar como bloco e cada item entra em sequência. */
+.reveal.has-stagger{opacity:1;transform:none;transition:none;will-change:auto;}
+.rv-child{opacity:0;transform:translateY(26px) scale(.98);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--rv-i,0) * .07s);will-change:opacity,transform;}
+.rv-child.rv-in{opacity:1;transform:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+/* ============================================================
+   RESPONSIVO — TABLET (<= 1024px)
+   ============================================================ */
+@media (max-width:1024px){
+  :root{--pad-x:24px;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .split{gap:var(--space-xl);}
+  .nav-links{gap:var(--space-sm);}
+  .nav-links a{font-size:13px;}
+}
+
+/* ============================================================
+   RESPONSIVO — MOBILE (< 768px)
+   ============================================================ */
+@media (max-width:767px){
+  :root{--pad-x:16px;--header-h:64px;}
+  section{padding-block:var(--space-2xl);}
+  .section-head{margin-bottom:var(--space-xl);}
+
+  /* Nav mobile */
+  .nav-links,.nav-cta{
+    position:fixed;left:0;right:0;top:var(--header-h);
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(0,0,0,0.98);padding:var(--space-sm) var(--pad-x);
+    transform:translateY(-120%);opacity:0;pointer-events:none;
+    transition:transform .35s ease,opacity .35s ease;margin:0;
+  }
+  .nav-links{border-top:1px solid rgba(255,255,255,.1);}
+  .nav-cta{top:auto;}
+  .site-header.open .nav-links{transform:translateY(0);opacity:1;pointer-events:auto;}
+  .site-header.open .nav-cta{transform:translateY(0);opacity:1;pointer-events:auto;padding-top:0;padding-bottom:var(--space-md);}
+  .nav-links a{padding:16px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.08);min-height:48px;display:flex;align-items:center;}
+  .nav-links a::after{display:none;}
+  .nav-cta .btn{width:100%;min-height:48px;}
+  .nav-toggle{display:flex;}
+
+  /* Grids colapsam */
+  .grid-2,.grid-3,.grid-4,.feature-list,.highlight-grid,.form-row{grid-template-columns:1fr;}
+  .split,.interest{grid-template-columns:1fr;gap:var(--space-xl);}
+  .split.reverse .split-media{order:0;}
+  .version-card{grid-template-columns:1fr;}
+  .version-media{min-height:240px;}
+  .version-info{padding:var(--space-xl) var(--space-md);}
+  .version-stats{grid-template-columns:repeat(2,1fr);}
+  .vstat:nth-child(3){border-left:0;}
+  .vstat:nth-child(odd){border-left:0;}
+  .vstat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid .media:nth-child(1){grid-column:span 2;grid-row:auto;}
+
+  .tab{font-size:16px;padding:12px 14px;}
+  .tablist{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+  /* Cena mais curta no celular = menos rolagem para percorrer a animação. */
+  .scroll-stage{height:360vh;}
+  .stage-sticky{height:100svh;}
+  .chapter-inner{padding-top:var(--header-h);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  html{scroll-behavior:auto;}
+  .reveal,.rv-child{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="#hero" aria-label="Honda — Início">
+      <img class="brand-emblem" src="assets/honda-emblem.svg" alt="" aria-hidden="true">
+      <img class="brand-word" src="assets/honda-word.svg" alt="Honda">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#myhonda-connect">myHonda Connect</a></li>
+      <li><a href="#honda-logr">Honda LogR</a></li>
+      <li><a href="#destaques">Destaques</a></li>
+      <li><a href="#versoes">Versões</a></li>
+      <li><a href="#acessorios">Acessórios</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+    </ul>
+
+    <div class="nav-cta" id="navCta">
+      <a class="btn btn-primary" href="#interesse">Tenho Interesse</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu de navegação">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="scroll-stage" id="hero" aria-labelledby="hero-title">
+    <div class="stage-sticky">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-loader" id="heroLoader" aria-hidden="true"><span></span></div>
+
+      <!-- Capítulos que passam SOBRE o carro. A opacidade/posição de cada um é
+           controlada pelo scroll (ver data-in/full/out/end = janelas de progresso). -->
+      <div class="chapters">
+
+        <article class="chapter" data-in="0" data-full="0" data-out="0.18" data-end="0.26">
+          <div class="chapter-inner">
+            <div class="hero-copy">
+              <span class="badge badge-solid">Honda Civic Type R</span>
+              <h1 id="hero-title" class="hero-model">Honda Civic <span class="accent">Type R</span></h1>
+              <p class="hero-tagline">Sem limites.</p>
+              <a class="btn btn-primary" href="#interesse">Tenho Interesse</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter" data-in="0.30" data-full="0.38" data-out="0.52" data-end="0.60" aria-hidden="true">
+          <div class="chapter-inner">
+            <span class="eyebrow">Diferenciais</span>
+            <h2 class="chapter-title">Feito para <span class="accent">se destacar</span></h2>
+            <p class="chapter-lead">Conjunto óptico e lanternas em LED, aerofólio funcional em base de alumínio e escapamento central com saída tripla. Cada detalhe existe por um motivo.</p>
+          </div>
+        </article>
+
+        <article class="chapter" data-in="0.64" data-full="0.72" data-out="0.90" data-end="0.98" aria-hidden="true">
+          <div class="chapter-inner">
+            <span class="eyebrow">Performance</span>
+            <p class="chapter-stat"><span class="num">297</span><span class="unit">cv</span></p>
+            <h2 class="chapter-title">2.0 VTEC Turbo</h2>
+            <p class="chapter-lead">42,8 kgfm de torque e câmbio manual de 6 marchas com Rev-Match. O carro de tração dianteira mais rápido do mundo.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Dissolve final: escurece a cena para a entrega ao site ser suave (sem corte). -->
+      <div class="stage-dissolve" id="stageDissolve" aria-hidden="true"></div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="mouse"></span>
+        <span>Role</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DIFERENCIAIS
+       ============================================================ -->
+  <section class="bg-dark" id="diferenciais" aria-labelledby="diferenciais-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Diferenciais</span>
+        <h2 id="diferenciais-title">Diferenciais</h2>
+      </div>
+      <div class="grid grid-2 reveal">
+
+        <article class="card card-dark">
+          <div class="media">
+            <img loading="lazy" src="assets/diferencial-farois-led.webp" alt="Faróis dianteiros em LED do Honda Civic Type R, com luzes de rodagem diurna DRL">
+            <span class="badge badge-solid media-tag">LED</span>
+          </div>
+          <div class="card-body">
+            <h3>Conjunto óptico em LED</h3>
+            <p class="body-sm">O conjunto óptico moderno se destaca pelo design. Os faróis altos, baixos e luzes de rodagem diurna DRL garantem uma excelente iluminação.</p>
+          </div>
+        </article>
+
+        <article class="card card-dark">
+          <div class="media">
+            <img loading="lazy" src="assets/diferencial-lanternas-led.webp" alt="Lanternas traseiras em LED do Honda Civic Type R">
+            <span class="badge badge-solid media-tag">LED</span>
+          </div>
+          <div class="card-body">
+            <h3>Lanternas traseiras em LED</h3>
+            <p class="body-sm">Esportividade também nas lanternas traseiras em LED, que garantem destaque no design e maior segurança.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DESPERTAR — seção cinematográfica scroll-driven (canvas + camadas)
+       O carro "acorda" conforme o scroll: véu de escuridão ergue, ambiente
+       vermelho surge, fumaça deriva (nos próprios quadros) e os faróis acendem
+       num reveal. Tudo dirigido pelo progresso do scroll. Ver awakenScene() no JS.
+       ============================================================ -->
+  <section class="awaken" id="despertar" aria-label="Honda Civic Type R desperta na penumbra">
+    <div class="awaken-sticky">
+      <canvas class="awaken-canvas" aria-hidden="true"></canvas>
+      <!-- Camadas de atmosfera (compostas na GPU, opacidade/parallax via scroll) -->
+      <div class="aw-layer aw-ambient" aria-hidden="true"></div>
+      <div class="aw-layer aw-veil" aria-hidden="true"></div>
+      <div class="aw-layer aw-beam aw-beam-l" aria-hidden="true"></div>
+      <div class="aw-layer aw-beam aw-beam-r" aria-hidden="true"></div>
+      <div class="aw-layer aw-grain" aria-hidden="true"></div>
+      <div class="awaken-copy">
+        <span class="eyebrow">Civic Type R</span>
+        <h2 class="awaken-title">A potência desperta</h2>
+        <p class="awaken-lead">Conjunto full-LED e presença de pista. O Type R ganha vida antes mesmo de você acelerar.</p>
+      </div>
+      <div class="awaken-loader" id="awakenLoader" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONHEÇA TUDO (TABS)
+       ============================================================ -->
+  <section class="bg-dark" id="conheca" aria-labelledby="conheca-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Especificações</span>
+        <h2 id="conheca-title">Conheça tudo sobre o Civic Type R</h2>
+      </div>
+
+      <div class="reveal">
+        <div class="tablist" role="tablist" aria-label="Categorias do Civic Type R">
+          <button class="tab" role="tab" id="tab-perf"  aria-selected="true"  aria-controls="panel-perf">Performance</button>
+          <button class="tab" role="tab" id="tab-tec"   aria-selected="false" aria-controls="panel-tec"  tabindex="-1">Tecnologia</button>
+          <button class="tab" role="tab" id="tab-seg"   aria-selected="false" aria-controls="panel-seg"  tabindex="-1">Segurança</button>
+          <button class="tab" role="tab" id="tab-conf"  aria-selected="false" aria-controls="panel-conf" tabindex="-1">Conforto</button>
+          <button class="tab" role="tab" id="tab-des"   aria-selected="false" aria-controls="panel-des"  tabindex="-1">Design</button>
+        </div>
+
+        <!-- PERFORMANCE -->
+        <div class="tabpanel" role="tabpanel" id="panel-perf" aria-labelledby="tab-perf" tabindex="0">
+          <div class="feature-list">
+            <div class="feature"><h3>Motor 2.0 DI DOHC VTEC Turbo</h3><p>Com um motor 2.0 DI DOHC VTEC Turbo de 297cv de potência e 42,8 kgfm de torque, o Civic Type R oferece um desempenho superior com uma performance surpreendente.</p></div>
+            <div class="feature"><h3>Transmissão manual de 6 Marchas com tecnologia Rev-Match</h3><p>A Transmissão Manual de 6 Marchas possui o Sistema de Controle de Rev-Match da Honda, sincronizando automaticamente as rotações do motor para corresponder à marcha pretendida, garantindo a estabilidade do Civic Type R por meio de trocas de marcha suaves.</p></div>
+            <div class="feature"><h3>Tração dianteira</h3><p>O Civic Type R foi projetado para ser o carro com tração dianteira mais rápido do mundo.</p></div>
+            <div class="feature"><h3>Seleção de modo de condução</h3><p>Cada modo se ajusta às configurações do Civic Type R, como direção, resposta do acelerador e transmissão. Do modo +R para pistas ao modo Conforto para a estrada, o Civic Type R entrega a melhor experiência de direção.</p></div>
+            <div class="feature"><h3>Direção com assistência elétrica progressiva (EPS) com duplo pinhão</h3><p>Oferece confiança em altas velocidades para melhorar a segurança, e maior precisão em baixas velocidades para uma condução mais macia.</p></div>
+            <div class="feature"><h3>Rodas em liga leve 19"</h3><p>As rodas de liga leve de 19" com acabamento preto matte apresentam um design de aro invertido para aumentar a estabilidade em altas velocidades.</p></div>
+            <div class="feature"><h3>Aerofólio com fixação em base de alumínio</h3><p>Performance e design trabalham em conjunto. O aerofólio garante estabilidade em diversas situações.</p></div>
+            <div class="feature"><h3>Escapamento central com saída tripla</h3><p>Equipado com um escapamento central triplo cromado e uma válvula de escape que garante o estilo inconfundível.</p></div>
+            <div class="feature"><h3>Pedaleiras esportivas</h3><p>Combinação de performance e estilo. Controle preciso sobre aceleração, frenagem e trocas de marcha.</p></div>
+          </div>
+        </div>
+
+        <!-- TECNOLOGIA -->
+        <div class="tabpanel" role="tabpanel" id="panel-tec" aria-labelledby="tab-tec" tabindex="0" hidden>
+          <div class="feature-list">
+            <div class="feature"><h3>Painel digital TFT 10.2" de alta resolução</h3><p>Alta definição, ampla visibilidade e agilidade na leitura das informações para o seu novo Civic Type R.</p></div>
+            <div class="feature"><h3>Multimídia de 9" com interface para smartphones</h3><p>Garante o uso de todas as funcionalidades de forma fácil e ágil, inclusive o diferenciado aplicativo LogR.</p></div>
+            <div class="feature"><h3>Aplicativo LogR</h3><p>O exclusivo aplicativo do Civic Type R pode ser acessado por meio do multimídia de 9". Tenha acesso a informações de performance de forma clara e objetiva. Salva e analisa todos os dados, oferecendo ferramentas para melhorar suas habilidades de direção.</p></div>
+            <div class="feature"><h3>Sistema de som premium BOSE®</h3><p>O Civic Type R vem equipado com 12 alto-falantes que garantem maior qualidade e imersão sonora.</p></div>
+            <div class="feature"><h3>Câmera de marcha a ré multivisão</h3><p>Câmera de marcha a ré multivisão (traseira, angular e de cima para baixo) com guias de referência para melhor auxiliar nas manobras.</p></div>
+            <div class="feature"><h3>Botão de partida do motor (START/STOP)</h3><p>O acionamento do motor pode ser feito por meio de um simples toque do botão Start/Stop, necessitando apenas da presença das chaves nas proximidades.</p></div>
+          </div>
+        </div>
+
+        <!-- SEGURANÇA -->
+        <div class="tabpanel" role="tabpanel" id="panel-seg" aria-labelledby="tab-seg" tabindex="0" hidden>
+          <div class="feature-list">
+            <div class="feature"><h3>Freio com sistemas ABS e EBD</h3><p>O Civic Type R conta com freios a disco nas 4 rodas com tecnologia ABS e EBD para melhor controle e eficiência de frenagem em situações emergenciais.</p></div>
+            <div class="feature"><h3>Assistente de estabilidade e tração — VSA</h3><p>Proporciona equilíbrio para a tração e frenagem das rodas, de maneira automática e independente.</p></div>
+            <div class="feature"><h3>Assistente de partidas em aclives — HSA</h3><p>Mantém o freio acionado por alguns segundos após a liberação do pedal para que você possa dirigir com a máxima tranquilidade.</p></div>
+            <div class="feature"><h3>LKAS — Sistema de permanência de faixa</h3><p>Detecta as faixas de rodagem e ajusta a direção com o objetivo de auxiliar o motorista a manter o veículo centralizado.</p></div>
+            <div class="feature"><h3>CMBS — Sistema de frenagem para mitigação de colisão</h3><p>Emite um alerta sonoro e visual ao detectar uma situação de possível colisão frontal e, se necessário, aciona automaticamente os freios.</p></div>
+            <div class="feature"><h3>ACC — Adaptive Cruise Control</h3><p>Sistema que auxilia o motorista a manter uma distância segura em relação ao veículo à frente.</p></div>
+            <div class="feature"><h3>RDM — Sistema para mitigação de evasão de pista</h3><p>Detecta a evasão das faixas e ajusta a direção com o objetivo de evitar possíveis acidentes.</p></div>
+            <div class="feature"><h3>AHB — Ajuste automático de farol</h3><p>Ajuste automático dos faróis de acordo com a situação. Mais conforto e segurança para você.</p></div>
+            <div class="feature"><h3>Sensores de estacionamento dianteiros e traseiros</h3><p>Com alerta sonoro, facilitam a realização de manobras tornando tudo mais prático e seguro.</p></div>
+          </div>
+        </div>
+
+        <!-- CONFORTO -->
+        <div class="tabpanel" role="tabpanel" id="panel-conf" aria-labelledby="tab-conf" tabindex="0" hidden>
+          <div class="feature-list">
+            <div class="feature"><h3>Ar-condicionado digital dual zone</h3><p>Garante conforto térmico para todos os ocupantes do veículo.</p></div>
+            <div class="feature"><h3>Cockpit esportivo com assistente ativo de ruídos</h3><p>Espaço único e sem distrações. Projetado para otimizar ao máximo a sua performance em pista.</p></div>
+          </div>
+        </div>
+
+        <!-- DESIGN -->
+        <div class="tabpanel" role="tabpanel" id="panel-des" aria-labelledby="tab-des" tabindex="0" hidden>
+          <div class="feature-list">
+            <div class="feature"><h3>Bancos dianteiros esportivos tipo concha</h3><p>Com design exclusivo e acabamento em tecido vermelho com efeito Suede, fortemente reforçados para manter o motorista estável durante curvas fechadas.</p></div>
+            <div class="feature"><h3>Volante revestido em tecido com efeito Suede</h3><p>Conforto e aderência para as mãos, com visual único e alta performance.</p></div>
+            <div class="feature"><h3>Exclusiva placa de identificação de número de série</h3><p>Cada Civic Type R tem seu número de série único estampado no painel de instrumentos, tornando seu carro ainda mais exclusivo.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HONDA LOGR
+       ============================================================ -->
+  <section class="bg-graphite" id="honda-logr" aria-labelledby="logr-title">
+    <div class="container">
+      <div class="split reveal">
+        <div class="split-text">
+          <span class="eyebrow">Honda LogR</span>
+          <h2 id="logr-title">Honda LogR</h2>
+          <p class="h4" style="margin:var(--space-sm) 0;color:var(--silver);font-weight:600;">Exclusivo aplicativo de performance para o seu Honda Civic Type R</p>
+          <p class="body-lg" style="color:#e8e8e8;">Aproveite ao máximo a experiência de pilotagem esportiva em circuitos. O aplicativo Honda LogR 2.0 foi projetado para fornecer informações e orientações para monitorar o veículo durante a condução em tempo real, por meio do multimídia.</p>
+
+          <div class="subfeatures">
+            <div class="subfeature">
+              <h4>Dados de Pontuação Automática</h4>
+              <p>O Honda LogR fornece uma pontuação por meio da função Auto Score Data, que mede Aceleração, Desaceleração, Curva e Direção em Linha Reta. Você pode escolher 6 indicadores de um total de 12 para exibir no monitor de desempenho, como temperatura do líquido de arrefecimento, temperatura do óleo, ângulo de direção, pressão de freio, entre outros.</p>
+            </div>
+            <div class="subfeature">
+              <h4>Registro de Dados</h4>
+              <p>O aplicativo possui uma lista de circuitos e autódromos oficiais, mas você pode inserir novas pistas. É possível definir um Ponto de Largada e Chegada — o aplicativo calcula automaticamente informações como tempo, melhor volta e gráficos de desempenho.</p>
+            </div>
+          </div>
+
+          <div class="store-badges">
+            <span class="store-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17l13-8.5z"/></svg>Disponível no Google Play</span>
+            <span class="store-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 2c-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.2-.6 2.9-1.4.6-.8 1-1.9.8-2.9zM19 17c-.5 1.1-.7 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3C-.1 16.2-.4 11 1.9 8.4 3 7 4.6 6.1 6.1 6.1c1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.3 8z"/></svg>Disponível na Apple Store</span>
+          </div>
+          <p class="caption" style="margin-top:var(--space-sm);">Disponível para Google Play e Apple Store.</p>
+
+          <div class="btn-group" style="margin-top:var(--space-lg);">
+            <a class="btn btn-primary" href="#interesse">Tenho Interesse</a>
+          </div>
+        </div>
+
+        <div class="split-media">
+          <div class="media">
+            <img loading="lazy" src="assets/honda-logr-app.webp" alt="Painel de performance com dados em tempo real — temperatura de óleo, marcha e telemetria, no estilo do aplicativo Honda LogR 2.0">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MYHONDA CONNECT
+       ============================================================ -->
+  <section class="bg-white" id="myhonda-connect" aria-labelledby="connect-title">
+    <div class="container">
+      <div class="split reverse reveal">
+        <div class="split-text">
+          <span class="eyebrow">myHonda Connect</span>
+          <h2 id="connect-title">myHonda Connect</h2>
+          <p class="h4" style="margin:var(--space-sm) 0;color:var(--charcoal);font-weight:600;">Informação, segurança e controle na palma da mão</p>
+          <p class="body-lg" style="color:var(--gray-med);">Conexão única entre você e seu Honda. No aplicativo, você executa controles remotos e obtém informações do veículo.</p>
+
+          <div class="store-badges">
+            <span class="store-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17l13-8.5z"/></svg>Disponível no Google Play</span>
+            <span class="store-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 2c-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.2-.6 2.9-1.4.6-.8 1-1.9.8-2.9zM19 17c-.5 1.1-.7 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-3C-.1 16.2-.4 11 1.9 8.4 3 7 4.6 6.1 6.1 6.1c1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.3 8z"/></svg>Disponível na Apple Store</span>
+          </div>
+          <p class="caption" style="margin-top:var(--space-sm);">Disponível para Google Play e Apple Store.</p>
+        </div>
+
+        <div class="split-media">
+          <div class="media">
+            <img loading="lazy" src="assets/myhonda-connect.webp" alt="Smartphone sobre banco de couro vermelho exibindo app de carro conectado com status do veículo, pressão dos pneus e nível de combustível — no estilo do myHonda Connect">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DESTAQUES
+       ============================================================ -->
+  <section class="bg-dark" id="destaques" aria-labelledby="destaques-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Destaques</span>
+        <h2 id="destaques-title">Itens em destaque do Civic Type R</h2>
+        <p class="body-lg">Sofisticação e imponência em cada detalhe.</p>
+      </div>
+
+      <ul class="highlight-grid reveal">
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Motor 2.0 DI VTEC Turbo</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Transmissão manual de 6 Marchas com tecnologia Rev-Match</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Direção com assistência elétrica progressiva (EPS) com duplo pinhão</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bancos dianteiros esportivos tipo concha com efeito Suede</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Painel digital TFT 10.2" de alta resolução</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Volante revestido em tecido com efeito Suede</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cockpit esportivo com assistente ativo de ruídos</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Exclusiva placa de identificação com número de série</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Seleção de modo de condução</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Câmera de marcha a ré multivisão</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rodas em liga leve 19"</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aerofólio com fixação em base de alumínio</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Escapamento central com saída tripla</li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conjunto óptico com DRL em LED full LED</li>
+        </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VERSÕES
+       ============================================================ -->
+  <section class="bg-dark" id="versoes" aria-labelledby="versoes-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Versões</span>
+        <h2 id="versoes-title">Versões</h2>
+      </div>
+
+      <div class="version-card reveal">
+        <div class="version-media">
+          <span class="eyebrow version-eyebrow">Type R Experience</span>
+          <div class="media">
+            <img id="versaoCarro" loading="lazy" src="assets/car-branca.webp" alt="Honda Civic Type R na cor Championship White">
+          </div>
+        </div>
+        <div class="version-info">
+          <span class="badge badge-solid">Type R</span>
+          <h3 class="version-title">Civic<br>Type <span class="accent">R</span></h3>
+          <p class="version-color">Cor: <strong id="corNome">Championship White</strong></p>
+          <div class="swatches" role="radiogroup" aria-label="Escolha a cor do Civic Type R">
+            <button type="button" class="swatch is-active" role="radio" aria-checked="true"  data-img="assets/car-branca.webp"   data-name="Championship White"  style="--sw:#ececec" aria-label="Championship White"></button>
+            <button type="button" class="swatch"           role="radio" aria-checked="false" data-img="assets/car-vermelha.webp" data-name="Rallye Red"         style="--sw:#cc0a1e" aria-label="Rallye Red"></button>
+            <button type="button" class="swatch"           role="radio" aria-checked="false" data-img="assets/car-preta.webp"     data-name="Crystal Black Pearl" style="--sw:#16181b" aria-label="Crystal Black Pearl"></button>
+          </div>
+          <p class="label" style="color:var(--silver);margin-top:var(--space-xs);">Diferenciais do Civic Type R:</p>
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Motor à combustão 2.0 DI DOHC VTEC Turbo de 297cv</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Transmissão manual de 6 Marchas com tecnologia Rev-Match</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rodas em liga leve 19"</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aerofólio com fixação em base de alumínio</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aplicativo Honda LogR</li>
+          </ul>
+          <a class="btn btn-primary" href="#interesse" style="align-self:flex-start;">Garantir o meu Civic Type R</a>
+        </div>
+
+        <div class="version-stats">
+          <div class="vstat">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            <div><strong>297 cv</strong><span>Potência máxima</span></div>
+          </div>
+          <div class="vstat">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 8.2v7.6M18 8.2V12c0 2-1.6 3.5-3.6 3.5H8.2"/></svg>
+            <div><strong>6 marchas</strong><span>Manual Rev-Match</span></div>
+          </div>
+          <div class="vstat">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2M12 13l3-2.5"/></svg>
+            <div><strong>5,4 s</strong><span>0–100 km/h</span></div>
+          </div>
+          <div class="vstat">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 22V4M5 4h12l-2 4 2 4H5"/></svg>
+            <div><strong>Pistas</strong><span>Feito para</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACESSÓRIOS
+       ============================================================ -->
+  <section class="bg-white" id="acessorios" aria-labelledby="acessorios-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Acessórios</span>
+        <h2 id="acessorios-title">Acessórios Genuínos Honda</h2>
+        <p class="h4" style="margin-top:var(--space-sm);color:var(--charcoal);font-weight:600;">Torne sua experiência ainda mais completa</p>
+        <p class="body-lg" style="color:var(--gray-med);">Personalize o Civic Type R com acessórios exclusivos. Qualidade e confiabilidade. 3 anos de garantia.</p>
+      </div>
+
+      <div class="grid grid-2 reveal">
+        <div class="acc-group">
+          <span class="label">Internos</span>
+          <div class="grid grid-3" style="gap:var(--space-sm);">
+            <article class="card">
+              <div class="media" style="aspect-ratio:1/1;"><img loading="lazy" src="assets/acc-tapete.webp" alt="Tapete de carpete com bordas elevadas para o Civic Type R"></div>
+              <div class="card-body"><p class="body-sm">Tapete de carpete com bordas elevadas</p></div>
+            </article>
+            <article class="card">
+              <div class="media" style="aspect-ratio:1/1;"><img loading="lazy" src="assets/acc-manopla.webp" alt="Manopla de câmbio esportiva para o Civic Type R"></div>
+              <div class="card-body"><p class="body-sm">Manopla de câmbio esportiva</p></div>
+            </article>
+            <article class="card">
+              <div class="media" style="aspect-ratio:1/1;"><img loading="lazy" src="assets/acc-soleira.webp" alt="Soleira iluminada em LED para o Civic Type R"></div>
+              <div class="card-body"><p class="body-sm">Soleira iluminada em LED</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="acc-group">
+          <span class="label">Externos</span>
+          <div class="grid grid-2" style="gap:var(--space-sm);">
+            <article class="card">
+              <div class="media" style="aspect-ratio:1/1;"><img loading="lazy" src="assets/acc-aerofolio.webp" alt="Aerofólio perfil alto em fibra de carbono para o Civic Type R"></div>
+              <div class="card-body"><p class="body-sm">Aerofólio perfil alto em fibra de carbono</p></div>
+            </article>
+            <article class="card">
+              <div class="media" style="aspect-ratio:1/1;"><img loading="lazy" src="assets/acc-capa.webp" alt="Capa de proteção do veículo Civic Type R"></div>
+              <div class="card-body"><p class="body-sm">Capa de proteção do veículo</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALERIA
+       ============================================================ -->
+  <section class="bg-graphite" id="galeria" aria-labelledby="galeria-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galeria</span>
+        <h2 id="galeria-title">Galeria do Civic Type R</h2>
+      </div>
+
+      <div class="reveal">
+        <div class="tablist" role="tablist" aria-label="Galeria do Civic Type R">
+          <button class="tab" role="tab" id="tab-gal-int" aria-selected="true"  aria-controls="panel-gal-int">Interno</button>
+          <button class="tab" role="tab" id="tab-gal-ext" aria-selected="false" aria-controls="panel-gal-ext" tabindex="-1">Externo</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-gal-int" aria-labelledby="tab-gal-int" tabindex="0">
+          <div class="gallery-grid">
+            <div class="media"><img loading="lazy" src="assets/gal-int-cockpit.webp" alt="Interior do Civic Type R — cockpit esportivo"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-int-banco.webp" alt="Interior do Civic Type R — banco concha em suede vermelho"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-int-multimidia.webp" alt="Interior do Civic Type R — central multimídia e painel digital TFT"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-int-volante.webp" alt="Interior do Civic Type R — volante com emblema Type R"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-int-console.webp" alt="Interior do Civic Type R — console central com manopla esportiva"></div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-gal-ext" aria-labelledby="tab-gal-ext" tabindex="0" hidden>
+          <div class="gallery-grid">
+            <div class="media"><img loading="lazy" src="assets/gal-ext-3qfrente.webp" alt="Civic Type R — três-quartos frontal"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-ext-frontal.webp" alt="Civic Type R — vista frontal"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-ext-3qtras.webp" alt="Civic Type R — três-quartos traseira com aerofólio"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-ext-traseira.webp" alt="Civic Type R — vista traseira com escapamento central triplo"></div>
+            <div class="media"><img loading="lazy" src="assets/gal-ext-perfil.webp" alt="Civic Type R — perfil lateral"></div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:var(--space-xl);">
+          <a class="btn btn-secondary" href="#galeria">Ver Galeria Completa</a>
+          <a class="btn btn-primary" href="#interesse">Tenho Interesse</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATÁLOGO
+       ============================================================ -->
+  <section class="bg-dark" id="catalogo" aria-labelledby="catalogo-title">
+    <div class="container cta-band reveal">
+      <span class="eyebrow">Catálogo</span>
+      <h2 id="catalogo-title">Catálogo do Veículo</h2>
+      <p class="body-lg" style="margin-top:var(--space-sm);">Confira cada detalhe do Civic Type R.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="assets/catalogo-civic-type-r.pdf" target="_blank" rel="noopener">Ver Catálogo</a>
+        <a class="btn btn-ghost" href="assets/catalogo-civic-type-r.pdf" download="Catalogo-Honda-Civic-Type-R.pdf">Baixar Catálogo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERESSE (conversão)
+       ============================================================ -->
+  <section class="bg-light" id="interesse" aria-labelledby="interesse-title">
+    <div class="container">
+      <div class="interest">
+        <div class="interest-text reveal">
+          <span class="eyebrow">Tenho Interesse</span>
+          <h2 id="interesse-title">Garantir o meu Civic Type R</h2>
+          <p class="body-lg" style="color:var(--gray-med);margin-top:var(--space-sm);">Preencha seus dados e uma concessionária Honda entrará em contato para agendamento de test drive e detalhes do Civic Type R.</p>
+          <ul class="highlight-grid" style="grid-template-columns:1fr;">
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Agendamento de test drive</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atendimento por concessionária autorizada</li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cor disponível: Racing Blue Pearl</li>
+          </ul>
+        </div>
+
+        <form class="form-card reveal" id="interestForm" novalidate aria-label="Formulário de interesse no Civic Type R">
+          <p class="form-success" id="formSuccess" role="status">Recebemos seus dados. Em breve uma concessionária Honda entrará em contato.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+            <span class="helper">Usaremos seu e-mail apenas para contato sobre o Civic Type R.</span>
+          </div>
+          <div class="field">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" required>
+              <option value="" selected disabled>Selecione seu estado</option>
+              <option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option>
+              <option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option>
+              <option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option>
+              <option>Minas Gerais</option><option>Pará</option><option>Paraíba</option><option>Paraná</option>
+              <option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option>
+              <option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option>
+              <option>São Paulo</option><option>Sergipe</option><option>Tocantins</option>
+            </select>
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent" style="font-weight:400;margin:0;">Autorizo o contato de uma concessionária Honda e o tratamento dos meus dados para esta finalidade.</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Tenho Interesse</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer" aria-labelledby="footer-title">
+  <div class="container">
+    <h2 id="footer-title" class="sr-only">Rodapé</h2>
+    <div class="footer-top">
+      <a class="brand" href="#hero" aria-label="Honda — Início">
+        <img class="brand-emblem" src="assets/honda-emblem.svg" alt="" aria-hidden="true">
+        <img class="brand-word" src="assets/honda-word.svg" alt="Honda">
+      </a>
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#myhonda-connect">myHonda Connect</a>
+        <a href="#honda-logr">Honda LogR</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#versoes">Versões</a>
+        <a href="#acessorios">Acessórios</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+    </div>
+    <p class="legal">As informações contempladas nesta página se referem ao modelo Civic Type R, ano/modelo 2025/2026. As imagens são meramente ilustrativas. Consulte a concessionária para detalhes, especificações e disponibilidade de itens. A Honda Automóveis do Brasil reserva-se o direito de modificar equipamentos, especificações técnicas, preços e/ou cores sem prévia notificação.</p>
+    <p class="copyright">&copy; 2026 Honda Automóveis do Brasil. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Header: estado scrolled ---------- */
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 20) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Menu mobile ---------- */
+  var toggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  var setMenu = function(open){
+    header.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  };
+  toggle.addEventListener('click', function(){
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navLinks.addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.getElementById('navCta').addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  /* ---------- Tabs acessíveis (ARIA + teclado) ---------- */
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    var activate = function(tab, setFocus){
+      tabs.forEach(function(t){
+        var selected = (t === tab);
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (setFocus) tab.focus();
+    };
+
+    tabs.forEach(function(tab, i){
+      tab.addEventListener('click', function(){ activate(tab, false); });
+      tab.addEventListener('keydown', function(e){
+        var idx = i;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ idx = (i + 1) % tabs.length; }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ idx = (i - 1 + tabs.length) % tabs.length; }
+        else if (e.key === 'Home'){ idx = 0; }
+        else if (e.key === 'End'){ idx = tabs.length - 1; }
+        else return;
+        e.preventDefault();
+        activate(tabs[idx], true);
+      });
+    });
+  });
+
+  /* ---------- Reveal no scroll ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Hero: sequência de imagens controlada pelo scroll ----------
+     A cena (#hero / .scroll-stage) é mais alta que a tela. O progresso do scroll
+     (0→1) escolhe qual dos N quadros desenhar no <canvas>. Desenhar uma imagem é
+     barato e determinístico — diferente de fazer seek num vídeo —, então o scrub
+     fica fluido. Os quadros são WebP pré-carregados em assets/frames/. */
+  (function heroScrub(){
+    var scene = document.getElementById('hero');
+    if (!scene) return;
+    var canvas = scene.querySelector('.hero-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var scrollHint = scene.querySelector('.scroll-hint');
+    var loader = document.getElementById('heroLoader');
+    var dissolve = document.getElementById('stageDissolve');
+
+    // Capítulos: cada um aparece numa janela de progresso (in→full→out→end).
+    var chapters = Array.prototype.slice.call(scene.querySelectorAll('.chapter')).map(function(el){
+      return {
+        el: el,
+        inS: parseFloat(el.dataset.in),
+        full: parseFloat(el.dataset.full),
+        out: parseFloat(el.dataset.out),
+        end: parseFloat(el.dataset.end)
+      };
+    });
+    // Opacidade trapezoidal de um capítulo dado o progresso p.
+    function chapterOpacity(ch, p){
+      if (p < ch.inS || p >= ch.end) return 0;
+      if (p < ch.full) return ch.full > ch.inS ? (p - ch.inS) / (ch.full - ch.inS) : 1;
+      if (p <= ch.out) return 1;
+      return ch.end > ch.out ? 1 - (p - ch.out) / (ch.end - ch.out) : 0;
+    }
+
+    var FRAME_COUNT = 121;
+    var FRAME_PATH = 'assets/frames/f_';
+    function pad(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+
+    function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+    function progress(){
+      var dist = scene.offsetHeight - window.innerHeight;
+      if (dist <= 0) return 0;
+      return clamp(-scene.getBoundingClientRect().top / dist, 0, 1);
+    }
+
+    // ----- Pré-carregamento dos quadros -----
+    var images = new Array(FRAME_COUNT);
+    var loaded = new Array(FRAME_COUNT);
+    var loadedCount = 0, firstDrawn = false;
+    for (var i = 0; i < FRAME_COUNT; i++){
+      (function(idx){
+        var img = new Image();
+        img.onload = function(){
+          loaded[idx] = true; loadedCount++;
+          if (loader) loader.firstChild.style.width = (loadedCount / FRAME_COUNT * 100) + '%';
+          if (!firstDrawn){ firstDrawn = true; canvas.classList.add('ready'); draw(); }
+          if (loadedCount === FRAME_COUNT && loader) loader.classList.add('done');
+        };
+        img.src = FRAME_PATH + pad(idx + 1) + '.webp';
+        images[idx] = img;
+      })(i);
+    }
+
+    // Desenha cobrindo o canvas (estilo object-fit:cover), centralizado.
+    function drawCover(img){
+      var cw = canvas.width, ch = canvas.height;
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
+      var s = Math.max(cw / iw, ch / ih);
+      var w = iw * s, h = ih * s;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    }
+    // Desenha o quadro do índice pedido; se ainda não carregou, usa o mais próximo já carregado.
+    var drawnIndex = -1;
+    function drawFrame(idx){
+      if (!loaded[idx]){
+        var near = -1;
+        for (var d = 1; d < FRAME_COUNT; d++){
+          if (idx - d >= 0 && loaded[idx - d]){ near = idx - d; break; }
+          if (idx + d < FRAME_COUNT && loaded[idx + d]){ near = idx + d; break; }
+        }
+        if (near === -1) return;
+        idx = near;
+      }
+      if (idx === drawnIndex) return;
+      drawnIndex = idx;
+      drawCover(images[idx]);
+    }
+    var lastProgress = 0;
+    function draw(){
+      drawFrame(Math.round(lastProgress * (FRAME_COUNT - 1)));
+    }
+
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      drawnIndex = -1; // força redesenho na nova dimensão
+      draw();
+    }
+
+    // Acessibilidade: sem movimento por scroll — encurta a cena, mostra o 1º quadro
+    // e exibe apenas o capítulo de abertura estático.
+    if (reduce){
+      scene.style.height = '100vh';
+      if (chapters[0]){ chapters[0].el.style.opacity = '1'; chapters[0].el.style.pointerEvents = 'auto'; }
+      window.addEventListener('resize', resize, {passive:true});
+      resize();
+      return;
+    }
+
+    var rafId = null, inView = true;
+    function frame(){
+      var p = progress();
+      lastProgress = p;
+
+      // Capítulos: opacidade pela janela + leve parallax (entra de baixo, sai por cima).
+      for (var k = 0; k < chapters.length; k++){
+        var ch = chapters[k];
+        var o = chapterOpacity(ch, p);
+        ch.el.style.opacity = o.toFixed(3);
+        ch.el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+        var center = (ch.full + ch.out) / 2;
+        var ty = clamp((center - p) * 170, -46, 46);
+        ch.el.style.transform = 'translateY(' + ty.toFixed(1) + 'px)';
+      }
+
+      // Dissolve final (0.90→1.0): escurece a cena antes de entregar ao site.
+      if (dissolve) dissolve.style.opacity = clamp((p - 0.90) / 0.10, 0, 1).toFixed(3);
+
+      // "Role" some logo após o início.
+      if (scrollHint) scrollHint.style.opacity = clamp(1 - p / 0.08, 0, 1).toFixed(3);
+
+      draw();
+      rafId = inView ? requestAnimationFrame(frame) : (rafId = null);
+    }
+    function start(){ if (rafId == null) rafId = requestAnimationFrame(frame); }
+
+    resize();
+    // Roda o loop só enquanto a cena está visível (economia de CPU).
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if (inView) start();
+      }, {rootMargin:'0px'}).observe(scene);
+    } else { start(); }
+    window.addEventListener('resize', resize, {passive:true});
+  })();
+
+  /* ---------- Seção "Despertar": carro que acorda com o scroll ----------
+     Mesma base de sequência de imagens em <canvas>, com camadas de atmosfera
+     (véu, ambiente vermelho, faróis) cuja opacidade/parallax o scroll controla.
+     Os quadros só começam a carregar quando a seção se aproxima (economia de
+     banda — a hero carrega primeiro). Tudo num único loop rAF com gate por
+     visibilidade. Fallbacks: prefers-reduced-motion e cap de devicePixelRatio. */
+  (function awakenScene(){
+    var scene = document.getElementById('despertar');
+    if (!scene) return;
+    var canvas = scene.querySelector('.awaken-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var veil = scene.querySelector('.aw-veil');
+    var ambient = scene.querySelector('.aw-ambient');
+    var beamL = scene.querySelector('.aw-beam-l');
+    var beamR = scene.querySelector('.aw-beam-r');
+    var copy = scene.querySelector('.awaken-copy');
+    var loader = document.getElementById('awakenLoader');
+
+    var FRAME_COUNT = 121;
+    var FRAME_PATH = 'assets/awaken/a_';
+    function pad(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+    function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+    function smooth(a, b, x){ x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+    function progress(){
+      var dist = scene.offsetHeight - window.innerHeight;
+      if (dist <= 0) return 0;
+      return clamp(-scene.getBoundingClientRect().top / dist, 0, 1);
+    }
+
+    var images = new Array(FRAME_COUNT), loaded = new Array(FRAME_COUNT);
+    var loadedCount = 0, firstDrawn = false, loadStarted = false;
+    function beginLoad(){
+      if (loadStarted) return; loadStarted = true;
+      for (var i = 0; i < FRAME_COUNT; i++){
+        (function(idx){
+          var img = new Image();
+          img.onload = function(){
+            loaded[idx] = true; loadedCount++;
+            if (loader) loader.firstChild.style.width = (loadedCount / FRAME_COUNT * 100) + '%';
+            if (!firstDrawn){ firstDrawn = true; draw(); }
+            if (loadedCount === FRAME_COUNT && loader) loader.classList.add('done');
+          };
+          img.src = FRAME_PATH + pad(idx + 1) + '.webp';
+          images[idx] = img;
+        })(i);
+      }
+    }
+
+    function drawCover(img){
+      var cw = canvas.width, ch = canvas.height, iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
+      var s = Math.max(cw / iw, ch / ih), w = iw * s, h = ih * s;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    }
+    var drawnIndex = -1;
+    function drawFrame(idx){
+      if (!loaded[idx]){
+        var near = -1;
+        for (var d = 1; d < FRAME_COUNT; d++){
+          if (idx - d >= 0 && loaded[idx - d]){ near = idx - d; break; }
+          if (idx + d < FRAME_COUNT && loaded[idx + d]){ near = idx + d; break; }
+        }
+        if (near === -1) return; idx = near;
+      }
+      if (idx === drawnIndex) return;
+      drawnIndex = idx; drawCover(images[idx]);
+    }
+    var lastProgress = 0;
+    function draw(){ drawFrame(Math.round(lastProgress * (FRAME_COUNT - 1))); }
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      drawnIndex = -1; draw();
+    }
+
+    // Aplica o "despertar" (véu/ambiente/faróis/legenda) a partir do progresso.
+    function applyMood(p){
+      // Véu: 0.93 -> 0.55 (lento), queda no reveal -> 0.07, assenta, reescurece no fim.
+      var v;
+      if (p < 0.55) v = 0.93 - smooth(0, 0.55, p) * 0.38;
+      else if (p < 0.66) v = 0.55 - smooth(0.55, 0.66, p) * 0.47;
+      else v = 0.08 - smooth(0.66, 1, p) * 0.05;
+      v += smooth(0.92, 1, p) * 0.24; // entrega suave para a seção escura seguinte
+      if (veil) veil.style.opacity = v.toFixed(3);
+      // Ambiente vermelho surge + leve parallax.
+      if (ambient){
+        ambient.style.opacity = smooth(0.08, 0.5, p).toFixed(3);
+        ambient.style.transform = 'translateY(' + ((0.5 - p) * -26).toFixed(1) + 'px)';
+      }
+      // Faróis acendem rápido (faixa estreita = sensação de "ligar").
+      var beam = smooth(0.60, 0.65, p);
+      var bs = (0.95 + beam * 0.08).toFixed(3);
+      if (beamL){ beamL.style.opacity = beam.toFixed(3); beamL.style.transform = 'translate(-50%,-50%) scale(' + bs + ')'; }
+      if (beamR){ beamR.style.opacity = beam.toFixed(3); beamR.style.transform = 'translate(-50%,-50%) scale(' + bs + ')'; }
+      // Legenda entra após o reveal.
+      if (copy){
+        copy.style.opacity = smooth(0.72, 0.86, p).toFixed(3);
+        copy.style.transform = 'translateY(' + ((1 - smooth(0.72, 0.9, p)) * 20).toFixed(1) + 'px)';
+      }
+    }
+
+    // Fallback acessível: sem scrub. Mostra um quadro já revelado, faróis acesos.
+    if (reduce){
+      scene.style.height = '100vh';
+      lastProgress = 0.78;
+      if (veil) veil.style.opacity = '0.12';
+      if (ambient) ambient.style.opacity = '1';
+      if (beamL) beamL.style.opacity = '0.9';
+      if (beamR) beamR.style.opacity = '0.9';
+      if (copy) copy.style.opacity = '1';
+      beginLoad();
+      window.addEventListener('resize', resize, {passive:true});
+      resize();
+      return;
+    }
+
+    var rafId = null, inView = false;
+    function frame(){
+      var p = progress(); lastProgress = p;
+      applyMood(p);
+      draw();
+      rafId = inView ? requestAnimationFrame(frame) : (rafId = null);
+    }
+    function start(){ if (rafId == null) rafId = requestAnimationFrame(frame); }
+
+    resize();
+    applyMood(0);
+    if ('IntersectionObserver' in window){
+      // Pré-carrega os quadros quando a seção se aproxima (margem grande).
+      new IntersectionObserver(function(es){ if (es[0].isIntersecting){ beginLoad(); } },
+        {rootMargin:'120% 0px 120% 0px'}).observe(scene);
+      // Roda o loop só enquanto a seção está realmente visível.
+      new IntersectionObserver(function(es){ inView = es[0].isIntersecting; if (inView){ beginLoad(); start(); } },
+        {rootMargin:'0px'}).observe(scene);
+    } else { beginLoad(); inView = true; start(); }
+    window.addEventListener('resize', function(){ drawnIndex = -1; start(); }, {passive:true});
+  })();
+
+  /* ---------- Versões: seletor de cores do Civic Type R ----------
+     O card (texto/specs/botão) é fixo; só a FOTO (cutout) do carro troca, com cross-fade.
+     Muda apenas o carro e a cor. As imagens sao pre-carregadas. */
+  (function versaoCores(){
+    var img = document.getElementById('versaoCarro');
+    if (!img) return;
+    var nome = document.getElementById('corNome');
+    var swatches = Array.prototype.slice.call(document.querySelectorAll('.swatch'));
+    if (!swatches.length) return;
+
+    swatches.forEach(function(s){ var p = new Image(); p.src = s.dataset.img; }); // pré-carrega
+
+    function select(btn){
+      if (btn.classList.contains('is-active')) return;
+      swatches.forEach(function(s){ s.classList.remove('is-active'); s.setAttribute('aria-checked', 'false'); });
+      btn.classList.add('is-active'); btn.setAttribute('aria-checked', 'true');
+      img.classList.add('swapping');
+      setTimeout(function(){
+        img.src = btn.dataset.img;
+        img.alt = 'Honda Civic Type R na cor ' + btn.dataset.name;
+        if (nome) nome.textContent = btn.dataset.name;
+        img.classList.remove('swapping');
+      }, 180);
+    }
+
+    swatches.forEach(function(btn, i){
+      btn.addEventListener('click', function(){ select(btn); });
+      btn.addEventListener('keydown', function(e){
+        var idx = i;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') idx = (i + 1) % swatches.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') idx = (i - 1 + swatches.length) % swatches.length;
+        else return;
+        e.preventDefault(); swatches[idx].focus(); select(swatches[idx]);
+      });
+    });
+  })();
+
+  /* Filhos que entram em cascata dentro de um contêiner .reveal:
+     cards (Diferenciais, Acessórios) e itens da lista de Destaques. */
+  function staggerKids(el){
+    return el.classList.contains('highlight-grid')
+      ? Array.prototype.slice.call(el.children)
+      : Array.prototype.slice.call(el.querySelectorAll('.card'));
+  }
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!reduce && 'IntersectionObserver' in window){
+    // Prepara o stagger: marca os filhos (escondidos) e indexa o atraso.
+    revealEls.forEach(function(el){
+      var kids = staggerKids(el);
+      if (kids.length){
+        el.classList.add('has-stagger');
+        kids.forEach(function(k, i){ k.classList.add('rv-child'); k.style.setProperty('--rv-i', Math.min(i, 8)); });
+      }
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          var el = en.target;
+          el.classList.add('in-view');
+          staggerKids(el).forEach(function(k){ k.classList.add('rv-in'); });
+          io.unobserve(el);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* ---------- Nav: destaque da seção ativa ---------- */
+  var sections = document.querySelectorAll('main section[id]');
+  var linkFor = {};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    linkFor[a.getAttribute('href').slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window){
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a = linkFor[en.target.id];
+        if (!a) return;
+        if (en.isIntersecting){
+          document.querySelectorAll('.nav-links a.active').forEach(function(x){ x.classList.remove('active'); });
+          a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ navIO.observe(s); });
+  }
+
+  /* ---------- Formulário de interesse ---------- */
+  var form = document.getElementById('interestForm');
+  var success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    success.classList.add('show');
+    form.reset();
+    success.focus && success.focus();
+    success.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  });
+})();
+</script>
+
+</body>
+</html>
